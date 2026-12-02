@@ -1,6 +1,6 @@
 // TODO: Routing for the users
 import { Router } from 'express';
-import { register, me, deleteUser, listUsers, getUser, updateUser, getSingleUser } from '../controllers/users.controllers.js';
+import { register, me, login, logout, deleteUser, listUsers, getUser, updateUser, getSingleUser } from '../controllers/users.controllers.js';
 import { requireAuth } from '../middleware/require-auth.js';
 
 
@@ -13,8 +13,8 @@ export const usersRouter = Router();
 usersRouter.get('/', listUsers); // eg. curl.exe -X GET http://localhost:4000/api/users/?q=1
 usersRouter.get('/:id', getUser); // eg. curl.exe -X GET http://localhost:4000/api/users/67c7ccd6-2f95-4a34-a059-98c309bcfe82
 usersRouter.post('/register', register);
-// usersRouter.post('/login', login);
-// usersRouter.post('/logout', logout);
+usersRouter.post('/login', login);
+usersRouter.post('/logout', logout);
 usersRouter.get('/me', requireAuth, me);
 
 usersRouter.patch('/:id', updateUser); // curl.exe -X PATCH http://localhost:4000/api/users/3569a16d-e3a7-43b0-9282-8cd99ab82683 ^ -H "Content-Type: application/json" ^ -d "{\`"username\`": \`"testing123\`"}"

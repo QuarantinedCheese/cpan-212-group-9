@@ -98,6 +98,20 @@ export function me(req, res) {
     res.json({ data: req.user });
 }
 
+// LOGIN FUNCTION, ALLOWS THE USER TO LOGIN
+export async function login(req, res) {
+    if (!req.body) {
+        throw new HttpError(400, 'Validation failed', { body: 'Send a JSON object'});
+    }
+}
+
+// LOGOUT FUNCTION, ALLOWS THE USER TO LOGOUT
+export async function logout(req, res) {
+    await endUserSession(req);
+    res.clearCookie(SESSION_COOKIE_NAME); // Tell the browser to delete the cookie too.
+    res.status(204).end();
+}
+
 export async function updateUser(req, res) {
     // Updates user profile based on the request
     const user = await User.findByIdAndUpdate(req.params.id, req.body,
