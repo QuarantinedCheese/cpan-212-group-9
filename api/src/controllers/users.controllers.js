@@ -103,6 +103,27 @@ export async function login(req, res) {
     if (!req.body) {
         throw new HttpError(400, 'Validation failed', { body: 'Send a JSON object'});
     }
+    const INCORRECT_PASS_EMAIL = 'Email or password is incorrect'
+
+    const email = req.body.email;
+    const password = req.body.password;
+    if (typeof email !== 'string' || typeof password !== 'string') {
+        throw new HttpError(401, INCORRECT_PASS_EMAIL);
+    }
+
+    // Emails lowercase
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) {
+        throw new HttpError(401, INCORRECT_PASS_EMAIL);
+    }
+
+    const matches = await bcrypt.compare(password, user.passwordHash);
+    if (!matches) {
+        throw new HttpError(401, INCORRECT_PASS_EMAIL);
+    }
+
+    await startUserSession(req, user);
+    res.json({ data: user });
 }
 
 // LOGOUT FUNCTION, ALLOWS THE USER TO LOGOUT
