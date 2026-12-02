@@ -22,8 +22,7 @@ Non-milestone specific items, anything that isn't really required, but should be
 ## M5
 Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/docs/3dbba291-e3c7-4289-a0a6-a3d2d19fb881/).
 
-* Auth endpoints.
-  * `POST /api/auth/register`
+* Auth endpoints. - Ethan
   * `POST /api/auth/login`
   * `POST /api/auth/logout`
   * GET `/api/auth/me`, which returns the signed-in user or a 401.
@@ -61,3 +60,5 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * express-session with connect-mongo.
   * The cookie is `httpOnly`, `sameSite: 'lax'`, and `secure` in production.
   * The server refuses to start if SESSION_SECRET is missing.
+* Auth endpoints. - Ethan
+  * `POST /api/auth/register`
