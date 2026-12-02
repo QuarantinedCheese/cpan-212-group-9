@@ -22,13 +22,10 @@ Non-milestone specific items, anything that isn't really required, but should be
 ## M5
 Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/docs/3dbba291-e3c7-4289-a0a6-a3d2d19fb881/).
 
-* Auth endpoints. - Ethan
-  * `POST /api/auth/login`
-  * `POST /api/auth/logout`
-  * GET `/api/auth/me`, which returns the signed-in user or a 401.
-  * A wrong email and a wrong password get the same 401 message.
-* Sessions. - Ethan
-  * The session is regenerated on register and login.
+* **No secrets in the repo.** - Everyone
+  * No passwords, connection strings, API keys or session secrets anywhere in the repo or its commit history.
+  * Both .env.example files list every variable with fake values.
+  * If a real secret was ever committed, you changed it (new Atlas password, new key) and the README says so in one line.
 * Protected API routes.
   * Every route that creates, updates or deletes data needs a signed-in user and returns 401 without one.
 * Ownership or roles
@@ -40,15 +37,11 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
 * `helmet()` is applied to the Express app.
 * Rate limiting.
   * express-rate-limit (using limit, not max) on the register and login routes, returning 429 when the limit is hit.
-* No secrets in the repo.
-  * No passwords, connection strings, API keys or session secrets anywhere in the repo or its commit history.
-  * Both .env.example files list every variable with fake values.
-  * If a real secret was ever committed, you changed it (new Atlas password, new key) and the README says so in one line.
 * curl tests, README.
   * The Testing section in api/README.md adds the auth requests, one that gets a 401 and one that gets a 403.
   * They use a cookie jar (-c jar.txt -b jar.txt) and run top to bottom after npm run seed.
   * In Windows, run these in Git Bash. The README lists the new environment variables.
-* CONTRIBUTIONS.md has an M5 section.
+* CONTRIBUTIONS.md has an M5 section. - Everyone as needed
 
 
 ### M5 Completed
@@ -60,5 +53,10 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * express-session with connect-mongo.
   * The cookie is `httpOnly`, `sameSite: 'lax'`, and `secure` in production.
   * The server refuses to start if SESSION_SECRET is missing.
+  * The session is regenerated on register and login.
 * Auth endpoints. - Ethan
   * `POST /api/auth/register`
+  * `POST /api/auth/login`
+  * `POST /api/auth/logout`
+  * GET `/api/auth/me`, which returns the signed-in user or a 401.
+  * A wrong email and a wrong password get the same 401 message.
