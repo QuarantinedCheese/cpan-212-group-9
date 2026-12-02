@@ -22,16 +22,13 @@ Non-milestone specific items, anything that isn't really required, but should be
 ## M5
 Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/docs/3dbba291-e3c7-4289-a0a6-a3d2d19fb881/).
 
-* Users and passwords.
-  * A User model with a unique email and a password hashed with bcryptjs.
-  * Passwords are at least 8 characters and at most 72 bytes. The password hash is never included in any response.
 * Auth endpoints.
   * `POST /api/auth/register`
   * `POST /api/auth/login`
   * `POST /api/auth/logout`
   * GET `/api/auth/me`, which returns the signed-in user or a 401.
   * A wrong email and a wrong password get the same 401 message.
-* Sessions.
+* Sessions. - Ethan
   * express-session with connect-mongo.
   * The cookie is `httpOnly`, `sameSite: 'lax'`, and `secure` in production.
   * The session is regenerated on register and login.
@@ -56,5 +53,12 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
 * curl tests, README.
   * The Testing section in api/README.md adds the auth requests, one that gets a 401 and one that gets a 403.
   * They use a cookie jar (-c jar.txt -b jar.txt) and run top to bottom after npm run seed.
-  * n Windows, run these in Git Bash. The README lists the new environment variables.
+  * In Windows, run these in Git Bash. The README lists the new environment variables.
 * CONTRIBUTIONS.md has an M5 section.
+
+
+### M5 Completed
+
+* Users and passwords. - Ethan
+  * A User model with a unique email and a password hashed with bcryptjs.
+  * Passwords are at least 8 characters and at most 72 bytes. The password hash is never included in any response.
