@@ -53,6 +53,7 @@ export async function getUser(req, res) {
     res.json({data: user});
 }
 
+// REGISTER FUNCTION
 export async function register(req, res) {
     // Creates new user based on request
     if (!req.body) {
@@ -92,6 +93,11 @@ export async function register(req, res) {
     res.status(201).json({ data: user });
 }
 
+// ME FUNCTION, RETURNS THE USER
+export function me(req, res) {
+    res.json({ data: req.user });
+}
+
 export async function updateUser(req, res) {
     // Updates user profile based on the request
     const user = await User.findByIdAndUpdate(req.params.id, req.body,
@@ -114,6 +120,11 @@ export async function deleteUser(req, res) {
     }
     res.status(204).end();
 }
+
+
+
+
+
 
 // DEV TESTING
 // Gets a single user from the seed data.
