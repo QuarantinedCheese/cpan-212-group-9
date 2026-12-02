@@ -17,6 +17,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "connect-mongo": "^6.0.0",
     "express": "^5.3.0",
     "mongoose": "^9.12.2"
   }

@@ -2,17 +2,18 @@
 
 import path from 'node:path';
 import express from 'express';
-// Remember to import the Routers here after implementing
-// them, and uncomment the appropriate code
 import { requestLogger } from './middleware/request-logger.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
+
+// Router imports
 import { favouritesRouter } from './routes/favourites.routes.js';
 import { artworkRouter } from './routes/artworks.routes.js';
 import { usersRouter } from './routes/users.routes.js';
-
 import { testRouter } from './routes/test.routes.js';
-import test from 'node:test';
+
+import { sessionMiddleware } from './session.js';
+
 
 export const app = express();
 
@@ -20,6 +21,8 @@ export const app = express();
 app.use(requestLogger);
 app.use(express.json());
 app.use(express.static(path.join(import.meta.dirname, '..', 'public')));
+
+app.use(sessionMiddleware)
 
 // CORS fix
 app.use((req, res, next) => {

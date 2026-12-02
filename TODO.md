@@ -29,15 +29,10 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * GET `/api/auth/me`, which returns the signed-in user or a 401.
   * A wrong email and a wrong password get the same 401 message.
 * Sessions. - Ethan
-  * express-session with connect-mongo.
-  * The cookie is `httpOnly`, `sameSite: 'lax'`, and `secure` in production.
   * The session is regenerated on register and login.
-  * The server refuses to start if SESSION_SECRET is missing.
-  * If your group uses JWT instead: tokens are signed with `jose`, have an expiry, are stored in an `httpOnly` cookie (never `localStorage`), and the server refuses to start if `JWT_SECRET` is missing.
 * Protected API routes.
   * Every route that creates, updates or deletes data needs a signed-in user and returns 401 without one.
 * Ownership or roles
-  * Each item records the user who created it.
   * Only that user (or an admin, if your app has an admin role) can update or delete it; anyone else gets a 403.
 * Frontend auth.
   * Register and login pages that show the API's error messages, a logout button, and a header that shows whether you're signed in.
@@ -62,3 +57,7 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
 * Users and passwords. - Ethan
   * A User model with a unique email and a password hashed with bcryptjs.
   * Passwords are at least 8 characters and at most 72 bytes. The password hash is never included in any response.
+* Sessions. - Ethan
+  * express-session with connect-mongo.
+  * The cookie is `httpOnly`, `sameSite: 'lax'`, and `secure` in production.
+  * The server refuses to start if SESSION_SECRET is missing.
