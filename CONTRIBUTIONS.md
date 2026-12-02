@@ -84,3 +84,15 @@
 * Added more favourites data to seed
 * Refactored web code to work with MongoDB
 * Added filter and sort controls for favourites navigation, shown in new page
+
+# M5. Authentication
+
+*Kristine May Garcia*
+- 
+
+*Ethan Pothier*
+* Added password field to user models
+* Adjusted email user field
+* Added user authentication for the backend
+* requireAuth, /register, /me, /login, /logout.
+* Changed routes to no longer use outdated validation methods
