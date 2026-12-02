@@ -16,11 +16,15 @@ const userSchema = new mongoose.Schema(
         email: {
             type: String,
             required: [true, 'Email is required'],
+            unique: true,
             trim: true,
-            validate: {
-                validator: v => /^\S+@\S+\.\S+$/.test(v),
-                message: 'Invalid address',   
+            lowercase: true,
+            maxlength: [254, 'Email must be 254 characters or fewer.'],
+            match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Email must look like name@example.com'],
         },
+        passwordHash: {
+            type: String,
+            required: true,
         }
     },
     {
@@ -31,6 +35,7 @@ const userSchema = new mongoose.Schema(
                 ret.id = ret._id.toString();
                 delete ret._id;
                 delete ret.__v;
+                delete ret.passwordHash;
                 return ret;
             },
         },
