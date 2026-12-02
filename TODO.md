@@ -39,7 +39,7 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * express-rate-limit (using limit, not max) on the register and login routes, returning 429 when the limit is hit.
 * curl tests, README.
   * The Testing section in api/README.md adds the auth requests, one that gets a 401 and one that gets a 403.
-  * They use a cookie jar (-c jar.txt -b jar.txt) and run top to bottom after npm run seed.
+  * They use a cookie jar (`-c jar.txt` `-b jar.txt`) and run top to bottom after npm run seed.
   * In Windows, run these in Git Bash. The README lists the new environment variables.
 * CONTRIBUTIONS.md has an M5 section. - Everyone as needed
 
