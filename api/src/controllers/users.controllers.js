@@ -1,8 +1,17 @@
+import bcrypt from 'bcryptjs';
 
 import { HttpError } from '../utils/http-error.js';
 import { User } from "../models/User.js";
-import { Favourite } from '../models/Favourite.js';
 import { getFallback } from '../utils/fallbackUser.js';
+import { endUserSession, startUserSession } from '../utils/session.js';
+
+
+// How slow bcrypt is, each step doubles time. 12 takes a quarter.
+// Makes guessing millions of passwords take years.
+const BCRYPT_COST = 12;
+// MongoDB's error code when a save breaks a unique index.
+const DUPLICATE_KEY = 11000;
+
 
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -44,10 +53,43 @@ export async function getUser(req, res) {
     res.json({data: user});
 }
 
-export async function createUser(req, res) {
+export async function register(req, res) {
     // Creates new user based on request
-    const user = await User.create(req.body);
-    res.location(`/api/users/${user.id}`).status(201).json({data: user});
+    if (!req.body) {
+        throw new HttpError(400, 'Validation failed', {body: 'Send a JSON object'});
+    }
+
+    const password = req.body.password;
+    if (typeof password !== 'string' || password.length < 8) {
+        throw new HttpError(400, 'Validation failed', { password: 'Password must be at least 8 chars.'});
+    }
+
+    if (bcrypt.truncates(password)) {
+        throw new HttpError(400, 'Validation failed', {password: 'Password must be 72 bytes or fewer.'});
+    }
+
+    // Get hash
+    const passwordHash = await bcrypt.hash(password, BCRYPT_COST)
+    
+    const user = new User({
+        username: req.body.name,
+        email: req.body.email,
+        passwordHash: passwordHash,
+    });
+
+    // Check schema rules
+    try {
+        await user.save();
+    } catch (error) {
+        if (error.code === DUPLICATE_KEY) {
+            throw new HttpError(409, 'An account already exists with this email.', {email: 'Already registered'});
+        }
+        throw error;
+    }
+
+    // Registering logs you in too.
+    await startUserSession(req, user);
+    res.status(201).json({ data: user });
 }
 
 export async function updateUser(req, res) {
