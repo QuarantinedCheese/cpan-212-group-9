@@ -96,3 +96,5 @@
 * Added user authentication for the backend
 * requireAuth, /register, /me, /login, /logout.
 * Changed routes to no longer use outdated validation methods
+* requireAuth for all favourite creating, editing, and deletion.
+* Added checks to ensure the user is allowed to edit or delete a favourite.
