@@ -2,13 +2,14 @@
 
 import { Router } from "express";
 import { createFavouriteController, findFavouritesController, getFavouriteById, updateFavouriteController,  deleteFavouriteController} from '../controllers/favourites.controllers.js';
-import { validateFavourites } from "../middleware/validate-favourites.js";
+import { requireAuth } from '../middleware/require-auth.js';
+
 
 export const favouritesRouter = Router();
 
 // - /api/favourites
 favouritesRouter.get('/', findFavouritesController);
 favouritesRouter.get('/:id', getFavouriteById);
-favouritesRouter.post('/', validateFavourites(), createFavouriteController);
-favouritesRouter.patch('/:id', validateFavourites({ partial: true }), updateFavouriteController);
-favouritesRouter.delete('/:id', deleteFavouriteController);
+favouritesRouter.post('/', requireAuth, createFavouriteController);
+favouritesRouter.patch('/:id', requireAuth, updateFavouriteController);
+favouritesRouter.delete('/:id', requireAuth, deleteFavouriteController);

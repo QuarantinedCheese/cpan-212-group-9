@@ -17,3 +17,9 @@ export async function requireAuth(req, res, next) {
     req.user = user;
     next();
 }
+
+export function checkUser(favourite, user) {
+    if (!favourite.userId || !favourite.userId.equals(user._id)) {
+        throw new HttpError(403, 'Only the user who favourited this piece can do this.');
+    }
+}

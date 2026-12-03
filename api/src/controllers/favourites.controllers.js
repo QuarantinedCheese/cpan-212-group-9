@@ -2,12 +2,10 @@
 
 import { HttpError } from "../utils/http-error.js";
 import { Favourite } from "../models/Favourite.js";
-import { getFallback } from "../utils/fallbackUser.js";
-import mongoose from "mongoose";
+import { checkUser } from "../middleware/require-auth.js";
 
 export async function createFavouriteController (req, res) {
-    const devTestUser = await getFallback();
-    const favourite = await Favourite.create({...req.body, userId: devTestUser._id});
+    const favourite = await Favourite.create({...req.body, userId: req.user._id});
 
     res.location(`/api/favourites/${favourite.id}`)
     .status(201)
@@ -93,6 +91,9 @@ export async function getFavouriteById(req, res) {
 }
 
 export async function updateFavouriteController (req, res) {
+    const existing = await Favourite.findById(req.params.id);
+    checkUser(existing, req.userId);
+
     const favourite = await Favourite.findByIdAndUpdate(req.params.id, req.body,
         {
             new: true,
@@ -108,6 +109,9 @@ export async function updateFavouriteController (req, res) {
 }
 
 export async function deleteFavouriteController(req, res) {
+    const existing = await Favourite.findById(req.params.id);
+    checkUser(existing, req.userId);
+    
     const deleted = await Favourite.findByIdAndDelete(req.params.id);
 
     if (!deleted) {
