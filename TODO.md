@@ -26,10 +26,6 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * No passwords, connection strings, API keys or session secrets anywhere in the repo or its commit history.
   * Both .env.example files list every variable with fake values.
   * If a real secret was ever committed, you changed it (new Atlas password, new key) and the README says so in one line.
-* Protected API routes. - Ethan
-  * Every route that creates, updates or deletes data needs a signed-in user and returns 401 without one.
-* Ownership or roles. - Ethan
-  * Only that user (or an admin, if your app has an admin role) can update or delete it; anyone else gets a 403.
 * Frontend auth.
   * Register and login pages that show the API's error messages, a logout button, and a header that shows whether you're signed in.
   * Pages that need a signed-in user (at least create and edit) send you to the login page when you're signed out.
@@ -59,3 +55,7 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * `POST /api/auth/logout`
   * GET `/api/auth/me`, which returns the signed-in user or a 401.
   * A wrong email and a wrong password get the same 401 message.
+* Protected API routes. - Ethan
+  * Every route that creates, updates or deletes data needs a signed-in user and returns 401 without one.
+* Ownership or roles. - Ethan
+  * Only that user (or an admin, if your app has an admin role) can update or delete it; anyone else gets a 403.
