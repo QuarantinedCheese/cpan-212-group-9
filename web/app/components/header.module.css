@@ -1,33 +1,104 @@
 .header {
-    --background: #373030;
-    --foreground: #171717;
-
-    --text-primary: #000;
-    --text-secondary: #666;
-
-    --button-primary-hover: #383838;
-    --button-secondary-hover: #f2f2f2;
-    --button-secondary-border: #ebebeb;
-
-    
     position: fixed;
     top: 0;
     height: 7%;
     width: 100%;
+    z-index: 10;
 
-    display: flex;
-    flex: 1;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: center;
     font-family: var(--font-geist-sans);
-    background-color: var(--foreground);
+    color: var(--foreground);
+    background-color: var(--header-background);
+}
+
+.header h1 {
+    position: relative;
+    left: 1cm;
+    color: var(--accent);
 }
 
 .nav {
+    grid-column: 2;
     display: flex;
-    flex: 1;
     flex-direction: row;
     justify-content: center;
     align-items: center;
+    justify-self: center;
+}
+
+.nav a {
+    padding: 0 0.75rem;
+    color: var(--muted);
+}
+
+.nav a:hover {
+    color: var(--accent);
+}
+
+.authActions {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.75rem;
+    margin-right: 1cm;
+}
+
+.authButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.9rem;
+    color: var(--foreground);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-background);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.authButton:hover {
+    color: var(--background);
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+    .header {
+        height: auto;
+        min-height: 0;
+        padding: 0.5rem 1rem;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 0.35rem;
+    }
+
+    .header h1 {
+        position: static;
+        left: auto;
+        font-size: 1.25rem;
+    }
+
+    .nav {
+        grid-column: 1;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 0.1rem 0.25rem;
+    }
+
+    .nav a {
+        padding: 0.15rem 0.4rem;
+    }
+
+    .nav h2 {
+        font-size: 0.9rem;
+    }
+
+    .authActions {
+        grid-column: 1;
+        justify-self: end;
+        margin-right: 0;
+    }
 }

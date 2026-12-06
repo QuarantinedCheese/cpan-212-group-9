@@ -1,5 +1,6 @@
 import PageHeader from "@/app/components/header";
 import LoginForm from "../components/login-form";
+import styles from "./login-page.module.css";
 
 // TODO: Allow the user to login using this page.
 // Once logged in, route to home page.
@@ -18,8 +19,9 @@ export default function LoginPage() {
     return(
         <>
         <PageHeader></PageHeader>
-        <h1>Login Page</h1>
-        <LoginForm></LoginForm>
+        <main className={styles.page}>
+            <LoginForm></LoginForm>
+        </main>
         </>
     );
 }

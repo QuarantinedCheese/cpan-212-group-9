@@ -1,0 +1,19 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0 auto;
+  padding: max(50px, 7vh) 0 1rem;
+}
+
+.title {
+  margin-top: 1cm;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .page {
+    height: 100svh;
+    padding-top: 6rem;
+  }
+}

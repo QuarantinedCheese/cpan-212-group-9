@@ -3,9 +3,9 @@
 }
 
 .button {
-    background-color: #252525;
-    color: #f5f1e8;
-    border: 1px solid #444444;
+    background-color: var(--button-background);
+    color: var(--foreground);
+    border: 1px solid var(--button-background);
     border-radius: 6px;
     padding: 12px 24px;
     font-size: 14px;
@@ -15,8 +15,9 @@
 }
 
 .button:hover {
-    background-color: #3b3b3b;
-    border-color: #777777;
+    background-color: var(--button-background-hover);
+    color: var(--background);
+    border-color: var(--button-background-hover);
 }
 
 .button:disabled {
@@ -26,7 +27,6 @@
 
 .message {
     margin-top: 10px;
-    
-    color: #a9a9a9;
+    color: var(--muted);
     font-size: 13px;
 }

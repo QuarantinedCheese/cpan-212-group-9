@@ -5,17 +5,26 @@ if (!API_ORIGIN) {
 }
 
 // Loads a set of artworks from the API
-export async function getArtworks() {
+export async function getArtworks(query = "", page = 1) {
     // cache
-    
-    const res = await fetch(API_ORIGIN + '/api/artwork', { cache: 'no-store' });
+
+    const url = new URL(API_ORIGIN + '/api/artwork');
+    if (query) {
+        url.searchParams.set("q", query);
+    }
+    url.searchParams.set("page", String(page));
+
+    const res = await fetch(url, { cache: 'no-store' });
 
     if (!res.ok) {
         throw new Error('The API answered ' + res.status + ' when loading artworks.');
     }
 
     const body = await res.json();
-    return body.data;
+    return {
+        artworks: body.data,
+        pagination: body.pagination
+    };
 } // end get artworks
 
 

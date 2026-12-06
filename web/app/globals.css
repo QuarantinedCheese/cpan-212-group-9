@@ -1,13 +1,15 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --surface: #11191d;
+  --header-background: #171717;
+  --foreground: #e8f0ef;
+  --muted: #a4b4b3;
+  --accent: #7de3dc;
+  --accent-hover: #a2f0eb;
+  --border: #354448;
+  --button-background: #4a5559;
+  --button-background-hover: #3f7989;
 }
 
 html {
@@ -38,8 +40,58 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.55rem 0.9rem;
+  color: var(--foreground);
+  background-color: var(--button-background);
+  border: 1px solid var(--button-background);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  color: var(--background);
+  background-color: var(--button-background-hover);
+  border-color: var(--button-background-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input:not([type="checkbox"]),
+textarea {
+  padding: 0.55rem 0.7rem;
+  color: var(--foreground);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 main {
@@ -57,8 +109,41 @@ main > p {
   color: var(--foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (max-width: 760px) {
+  main {
+    width: 92%;
+    margin: 6rem auto 2rem;
+  }
+
+  main > h1 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    margin-bottom: 1rem;
+  }
+
+  main > p {
+    font-size: 1rem;
+  }
+
+  article {
+    width: 92%;
+    margin: 6rem auto 2rem;
+  }
+
+  article > h1 {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  article textarea {
+    display: block;
+    width: 100%;
+    min-height: 12rem;
+  }
+
+  ul {
+    padding-left: 1.25rem;
+  }
+
+  button {
+    min-height: 2.75rem;
   }
 }

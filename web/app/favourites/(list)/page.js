@@ -1,5 +1,6 @@
 import PageHeader from "@/app/components/header";
 import FavouritesSearch from "@/app/components/search-favs";
+import styles from "./favourites-page.module.css";
 
 
 
@@ -16,8 +17,8 @@ export default function ArtworksListPage() {
     return (
         <>
         <PageHeader></PageHeader>
-        <h1>Browse Favourites</h1>
-        <main>
+        <main className={styles.page}>
+            <h1 className={styles.title}>Browse Favourites</h1>
             <FavouritesSearch/>
         </main>
         </>

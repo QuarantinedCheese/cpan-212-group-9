@@ -1,57 +1,5 @@
 import { HttpError } from '../utils/http-error.js';
 
-const artworks = [
-    {
-        id: '24645',
-        title: 'The Great Wave off Kanagawa',
-        altTitles: [],
-        date: '1831',
-        artist: 'Hokusai',
-        creationLocation: 'Japan',
-        shortDescription: 'Woodblock print showing massive waves framing Mount Fuji.',
-        imageUrl: 'https://www.artic.edu/iiif/2/b3974542-b9b4-7568-fc4b-966738f61d78/full/843,/0/default.jpg'
-    },
-    {
-        id: '129884',
-        title: 'Starry Night and the Astronauts',
-        altTitles: [],
-        date: '1972',
-        artist: 'Alma Thomas\nAmerican, 1891–1978',
-        creationLocation: 'United States',
-        shortDescription: 'Abstract painting composed of small vertical dabs of multiple shades of blue with a small area of similar strokes of red, orange, and yellow in the upper right.',
-        imageUrl: 'https://www.artic.edu/iiif/2/e966799b-97ee-1cc6-bd2f-a94b4b8bb8f9/full/843,/0/default.jpg'
-    },
-    {
-        id: '17229',
-        title: 'The Scream',
-        altTitles: ['Der Schrei der Natur'],
-        date: '1893',
-        artist: 'Edvard Munch',
-        creationLocation: 'Norway',
-        shortDescription: 'Iconic expressionist painting depicting a figure with an agonized expression against a fiery sky.',
-        imageUrl: 'https://www.artic.edu/iiif/2/3b374643-5328-3e00-c02b-5ab56e5ae8f8/full/843,/0/default.jpg'
-    }
-];
-
-export function findArtworks({ artist, q } = {}) {
-    let results = artworks;
-    if (artist) {
-        results = results.filter((art) => art.artist.toLowerCase() === artist.toLowerCase());
-    }
-    if (q) {
-        const search = q.toLowerCase();
-        results = results.filter((art) => 
-            art.title.toLowerCase().includes(search) || 
-            art.artist.toLowerCase().includes(search)
-        );
-    }
-    return results;
-}
-
-export function findArtworkById(id) {
-    return artworks.find((art) => art.id === id);
-}
-
 // Inmemory cache 5min expiry 
 const internalMemory = new Map();
 const CACHE = 5 * 60 * 1000;
@@ -84,6 +32,12 @@ const HEADERS = {
     'Accept': 'application/json'
 };
 
+const IMAGE_HEADERS = {
+    'User-Agent': HEADERS['User-Agent'],
+    'AIC-User-Agent': HEADERS['AIC-User-Agent'],
+    'Accept': 'image/*'
+};
+
 const FIELDS = [
     'id',
     'title',
@@ -91,9 +45,16 @@ const FIELDS = [
     'date_display',
     'artist_display',
     'place_of_origin',
+    'medium_display',
+    'dimensions',
+    'department_title',
+    'credit_line',
+    'classification_title',
     'thumbnail',
     'image_id'
 ].join(',');
+
+const ARTWORKS_PER_PAGE = 16;
 
 function toArtwork(item, iiifUrl = FALLBACK_IIIF_URL) {
     return {
@@ -104,19 +65,89 @@ function toArtwork(item, iiifUrl = FALLBACK_IIIF_URL) {
         artist: item.artist_display,
         creationLocation: item.place_of_origin,
         shortDescription: item.thumbnail?.alt_text || '',
+        medium: item.medium_display || '',
+        dimensions: item.dimensions || '',
+        department: item.department_title || '',
+        creditLine: item.credit_line || '',
+        classification: item.classification_title || '',
+        imageId: item.image_id || null,
         imageUrl: item.image_id
             ? `${iiifUrl}/${item.image_id}/full/843,/0/default.jpg`
             : null
     };
 }
 
-export async function fetchExternalSearch(query) {
-    const key = `search_${query.toLowerCase()}`;
+export async function fetchExternalImage(imageId) {
+    try {
+        const res = await fetch(
+            `${FALLBACK_IIIF_URL}/${encodeURIComponent(imageId)}/full/843,/0/default.jpg`,
+            { headers: IMAGE_HEADERS, signal: AbortSignal.timeout(10000) }
+        );
+        if (!res.ok) {
+            if (res.status === 404) {
+                throw new HttpError(404, 'Artwork image not found.');
+            }
+            console.error('AIC image error', res.status);
+            throw new HttpError(502, 'Image service unavailable.');
+        }
+
+        const contentType = res.headers.get('content-type');
+        if (!contentType?.startsWith('image/')) {
+            throw new HttpError(502, 'Image service returned an invalid response.');
+        }
+
+        return {
+            bytes: Buffer.from(await res.arrayBuffer()),
+            contentType
+        };
+    } catch (err) {
+        if (err.name === 'AbortError' || err.name === 'TimeoutError') {
+            throw new HttpError(504, 'Gateway Timeout');
+        }
+        if (err instanceof HttpError) throw err;
+        console.error('fetchExternalImage failed:', err);
+        throw new HttpError(502, 'Image service unavailable.');
+    }
+}
+
+export async function fetchExternalList(page = 1) {
+    const key = `artwork_list_page_${page}`;
+    const cached = getCached(key);
+    if (cached) return cached;
+
+    try {
+        const res = await fetch(
+            `${API_BASE}/artworks?fields=${FIELDS}&limit=${ARTWORKS_PER_PAGE}&page=${page}`,
+            { headers: HEADERS, signal: AbortSignal.timeout(5000) }
+        );
+        if (!res.ok) {
+            const body = await res.text();
+            console.error('AIC artwork list error', res.status, body.slice(0, 300));
+            throw new HttpError(502, 'Artwork service unavailable.');
+        }
+
+        const json = await res.json();
+        const iiifUrl = json.config?.iiif_url || FALLBACK_IIIF_URL;
+        const results = json.data.map((item) => toArtwork(item, iiifUrl));
+        setCache(key, results);
+        return results;
+    } catch (err) {
+        if (err.name === 'AbortError' || err.name === 'TimeoutError') {
+            throw new HttpError(504, 'Gateway Timeout');
+        }
+        if (err instanceof HttpError) throw err;
+        console.error('fetchExternalList failed:', err);
+        throw new HttpError(502, 'Artwork service unavailable.');
+    }
+}
+
+export async function fetchExternalSearch(query, page = 1) {
+    const key = `search_${query.toLowerCase()}_page_${page}`;
     const cached = getCached(key);
     if (cached) return cached;
     try {
         const res = await fetch(
-            `${API_BASE}/artworks/search?q=${encodeURIComponent(query)}&fields=${FIELDS}&limit=10`,
+            `${API_BASE}/artworks/search?q=${encodeURIComponent(query)}&fields=${FIELDS}&limit=${ARTWORKS_PER_PAGE}&page=${page}`,
             { headers: HEADERS, signal: AbortSignal.timeout(5000) }
         );
         if (!res.ok) {
@@ -148,6 +179,9 @@ export async function fetchExternalById(id) {
             `${API_BASE}/artworks/${encodeURIComponent(id)}?fields=${FIELDS}`,
             { headers: HEADERS, signal: AbortSignal.timeout(5000) }
         );
+        if (res.status === 404) {
+            throw new HttpError(404, 'Artwork not found.');
+        }
         if (!res.ok) {
             const body = await res.text();
             console.error('AIC by-id error', res.status, body.slice(0, 300));

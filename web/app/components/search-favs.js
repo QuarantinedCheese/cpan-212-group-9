@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { getUserFavourites } from "@/app/lib/favourites";
 import Image from "next/image";
+import styles from "./search.module.css";
 
 
 function ArtworksList({favourites}) {
@@ -120,50 +121,52 @@ export default function FavouritesSearch() {
 
     return (
         <>
-        <input
-            value={search}
-            onChange={handleChange}
-        />
+        <div className={styles.controls}>
+            <div className={styles.search}>
+                <input
+                    value={search}
+                    onChange={handleChange}
+                />
+                <button
+                    onClick={() => {
+                        handleSearch(search);
+                    }}
+                >Search</button>
+            </div>
 
-        <button
-            onClick={() => {
-                handleSearch(search);
-            }}
-        >Search</button>
-
-
-        <p>Sorting Options:</p>
-        <label htmlFor="title">
-            <input
-                id="title"
-                type='checkbox'
-                checked={sort.title}
-                onChange={(e) => handleSortChange(e, 'title')}
-            /> Title </label>
-        <label htmlFor="artist">
-            <input
-                id="artist"
-                type='checkbox'
-                checked={sort.artist}
-                onChange={(e) => handleSortChange(e, 'artist')}
-            /> Artist </label>
-        <label htmlFor="createdAt">
-            <input
-                id="createdAt"
-                type='checkbox'
-                checked={sort.createdAt}
-                onChange={(e) => handleSortChange(e, 'createdAt')}
-            /> Fave date </label>
-
-        <button
-            onClick={() => {
-                setDescending(!descending);
-            }}
-        >{descending ? 'Descending' : 'Ascending'}</button>
-        
+            <div className={styles.sort}>
+                <span className={styles.sortTitle}>Sorting Options:</span>
+                <label htmlFor="title">
+                    <input
+                        id="title"
+                        type='checkbox'
+                        checked={sort.title}
+                        onChange={(e) => handleSortChange(e, 'title')}
+                    /> Title </label>
+                <label htmlFor="artist">
+                    <input
+                        id="artist"
+                        type='checkbox'
+                        checked={sort.artist}
+                        onChange={(e) => handleSortChange(e, 'artist')}
+                    /> Artist </label>
+                <label htmlFor="createdAt">
+                    <input
+                        id="createdAt"
+                        type='checkbox'
+                        checked={sort.createdAt}
+                        onChange={(e) => handleSortChange(e, 'createdAt')}
+                    /> Fave date </label>
+                <button
+                    onClick={() => {
+                        setDescending(!descending);
+                    }}
+                >{descending ? 'Descending' : 'Ascending'}</button>
+            </div>
+        </div>
 
         <Suspense fallback={<p>Loading artworks...</p>}>
-            {favourites ? <ArtworksList favourites={favourites}/> : <p>No favourites available.</p>}
+            {favourites ? <ArtworksList favourites={favourites}/> : <p className={styles.emptyState}>No favourites available.</p>}
         </Suspense>
         </>
     );

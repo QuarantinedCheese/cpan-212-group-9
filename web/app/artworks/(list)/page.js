@@ -2,7 +2,8 @@ import PageHeader from "@/app/components/header";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getArtworks } from "@/app/lib/artworks";
-import Image from "next/image";
+import styles from "./page.module.css";
+import searchStyles from "@/app/components/search.module.css";
 
 
 export const metadata={
@@ -12,57 +13,124 @@ export const metadata={
 // TODO: Have this page display a list of artworks
 // Should also make it able to display only favourites if toggled.
 
-async function ArtworksList() {
-    let artworks;
+async function ArtworksList({ query, page }) {
+    let result;
 
     try {
-        artworks = await getArtworks();
+        result = await getArtworks(query, page);
     } catch (error) {
         
-        return <p> Failed to load artworks. Please try again later.</p>;
+        return <p className={styles.message}>Failed to load artworks. Please try again later.</p>;
     }
 
-    if (artworks.length === 0) {
-        return <p>No artworks found.</p>;
-    }
+    const { artworks, pagination } = result;
 
     return (
-        <ul>
-            {artworks.map((artwork) => (
-                <li key={artwork.id}>
-                    {/* <img
-                        src={artwork.imageUrl}
-                        alt={artwork.imageUrl}
-                        referrerPolicy="no-referrer"
-                    /> */}
-                    <h2>
-                    <Link href={`/artworks/${artwork.id}`}>
-                        {artwork.title}
+        <>
+            {artworks.length > 0 ? (
+                <ul className={styles.artworkGrid}>
+                    {artworks.map((artwork) => (
+                        <li className={styles.card} key={artwork.id}>
+                            <img
+                                className={styles.image}
+                                src={artwork.imageId ? `/api/artwork/image/${artwork.imageId}` : undefined}
+                                alt={artwork.title}
+                                loading="lazy"
+                            />
+                            <div className={styles.cardContent}>
+                                <h2 className={styles.artworkTitle}>
+                                    <Link href={`/artworks/${artwork.id}`}>
+                                        {artwork.title}
+                                    </Link>
+                                </h2>
+                                <p className={styles.metadata}><strong>Artist:</strong> {artwork.artist}</p>
+                                <p className={styles.metadata}><strong>Date:</strong> {artwork.date}</p>
+                                {artwork.classification && (
+                                    <p className={styles.metadata}><strong>Type:</strong> {artwork.classification}</p>
+                                )}
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            ) : (
+                <p className={styles.message}>No artworks found on this page.</p>
+            )}
+            <nav className={styles.pagination} aria-label="Artwork pages">
+                {page > 1 && (
+                    <Link className={`${styles.pageButton} ${styles.pagePrevious}`} href={makePageHref(query, page - 1)}>
+                        Previous
                     </Link>
-                    </h2>
-                    <p>Artist: {artwork.artist}</p>
-                    <p>Date: {artwork.date}</p>
-                    
-                   
-                </li>
-            ))}
-
-        </ul>
+                )}
+                <form action="/artworks" className={styles.pageForm}>
+                    {query && <input type="hidden" name="q" value={query} />}
+                    <label htmlFor="artwork-page">Page</label>
+                    <input
+                        id="artwork-page"
+                        className={styles.pageInput}
+                        type="number"
+                        name="page"
+                        min="1"
+                        step="1"
+                        required
+                        defaultValue={page}
+                    />
+                </form>
+                {pagination.hasNextPage && (
+                    <Link className={`${styles.pageButton} ${styles.pageNext}`} href={makePageHref(query, page + 1)}>
+                        Next
+                    </Link>
+                )}
+            </nav>
+        </>
     );
 }
 
-// Routed by /artworks
-export default async function ArtworksListPage() {
+function makePageHref(query, page) {
+    const params = new URLSearchParams({ page: String(page) });
+    if (query) {
+        params.set("q", query);
+    }
+    return `/artworks?${params.toString()}`;
+}
+
+async function BrowseContent({ searchParams }) {
+    const params = await searchParams;
+    const query = typeof params.q === "string" ? params.q : "";
+    const requestedPage = typeof params.page === "string" ? Number(params.page) : 1;
+    const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
     return (
         <>
-        <PageHeader></PageHeader>
-  
-            <main>
-            <h1>Art Browsing</h1>
+            <div className={styles.headingRow}>
+                <h1 className={styles.title}>Art Browsing</h1>
+                <form action="/artworks" className={searchStyles.search} role="search">
+                    <input
+                        type="search"
+                        name="q"
+                        aria-label="Search artworks"
+                        placeholder="Search artworks"
+                        defaultValue={query}
+                    />
+                    <button type="submit">Search</button>
+                </form>
+            </div>
             <Suspense fallback={<p>Loading artworks...</p>}>
-                <ArtworksList />
+                <ArtworksList query={query} page={page} />
             </Suspense>
-            </main>
+            </>
+        );
+    }
+
+    // Routed by /artworks
+    export default function ArtworksListPage({ searchParams }) {
+        return (
+            <>
+                <PageHeader></PageHeader>
+                <main>
+                    <Suspense fallback={<p className={styles.message}>Loading artworks...</p>}>
+                        <BrowseContent searchParams={searchParams} />
+                    </Suspense>
+                </main>
             </>
         );
     }
