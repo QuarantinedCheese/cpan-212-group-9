@@ -1,6 +1,6 @@
 import PageHeader from "@/app/components/header";
 import ArtworkEdit from "@/app/components/edit-artwork";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getArtworkById } from "@/app/lib/artworks";
 import { VerifyFavourite, patchFavouriteNotes } from "@/app/lib/favourites";
 import { cookies } from "next/headers";
@@ -23,7 +23,16 @@ export default async function editPage({params}) {
     .map(cookie => `${cookie.name}=${cookie.value}`)
     .join("; ");
     // Find the fav'd version of the piece
-    const faved = await VerifyFavourite(artwork, cookieHeader);
+    let faved;
+    try {
+        faved = await VerifyFavourite(artwork, cookieHeader);
+    } catch (error) {
+        if (error.message === "Log in to do this") {
+            redirect("/login");
+        }
+
+        throw error;
+    }
     if (!faved){
         notFound();
     }
