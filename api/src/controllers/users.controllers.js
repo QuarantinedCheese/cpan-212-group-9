@@ -4,7 +4,7 @@ import { HttpError } from '../utils/http-error.js';
 import { User } from "../models/User.js";
 import { getFallback } from '../utils/fallbackUser.js';
 import { endUserSession, startUserSession } from '../utils/session.js';
-
+import { SESSION_COOKIE_NAME } from '../session.js';
 
 // How slow bcrypt is, each step doubles time. 12 takes a quarter.
 // Makes guessing millions of passwords take years.

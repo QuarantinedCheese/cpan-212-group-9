@@ -1,7 +1,46 @@
+"use client"
+
+import { useEffect, useState } from "react";
 import styles from './header.module.css';
-import Link from "next/link"
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { getCurrentUser, logoutUser } from "../lib/users";
 
 export default function PageHeader() {
+
+    const router = useRouter();
+
+    const [user, setUser] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function checkUser() {
+            try {
+                const currentUser = await getCurrentUser();
+                setUser(currentUser);
+            } catch (error) {
+                setUser(null);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+
+        checkUser();
+    }, []);
+
+    async function handleLogout() {
+        try {
+            await logoutUser();
+            setUser(null);
+            router.push("/login");
+            router.refresh();
+        } catch (error) {
+            console.error("Logout failed:", error.message);
+        }
+    }
+
+    
     return (
         <header className={styles.header}>
             <h1>Art Browser</h1>
@@ -11,8 +50,23 @@ export default function PageHeader() {
                 <Link href="/favourites"><h2> Favourites </h2></Link>
             </nav>
             <div className={styles.authActions}>
+                {!loading && (
+                    user ? (
+                        <>
+                        <span>Welcome, {user.username}</span>
+                        <button
+                            className={styles.authButton}
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
+                    </>
+
+                ) : (
                 <Link href="/login" className={styles.authButton}>Login</Link>
-            </div>
-        </header>
+                )
+            )}
+        </div>
+    </header>
     );
 }

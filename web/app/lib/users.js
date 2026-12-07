@@ -8,17 +8,17 @@ export async function getUsers({username, search}) {
     // Check if username is being used
     let params = '';
     if (username != undefined) {
-        params += `?username=${username}`;
+        params += `?username=${encodeURIComponent(username)}`;
     }
 
     // Check if search is being used
-    if (search != undefined && params == '') {
-        params += `?search=${search}`;
-    } else if (search != undefined) {
-        params += `&search=${search}`;
-    }
+    if (search != undefined) {
+        params += `${params ? '&' : '?'}search=${encodeURIComponent(search)}`;
+    } 
 
-    const res = await fetch(API_ORIGIN + '/api/users' + params, { cache: 'no-store' });
+    const res = await fetch(`${API_ORIGIN}/api/users${params}`, {
+        cache: 'no-store',
+    });
 
     if (!res.ok) {
         throw new Error('The API answered ' + res.status + ' when loading artworks.');
@@ -30,11 +30,13 @@ export async function getUsers({username, search}) {
 
 // Load one user
 export async function getUserById(id) {
-    const res = await fetch (API_ORIGIN + '/api/users/' + id, { cache: 'no-store' });
+    const res = await fetch (`${API_ORIGIN}'/api/users/${id}`, {
+        cache: 'no-store',
+    });
 
-    if (res.status === 404) {
+    if (res.status === 404)
         return null;
-    }
+    
     if (!res.ok) {
         throw new Error('The API answered ' + res.status + ' when loading user' + id);
     }
@@ -45,32 +47,50 @@ export async function getUserById(id) {
 
 
 // Create one user
-export async function postUser({params}) {
-    console.log(params)
-    const res = await fetch (API_ORIGIN + '/api/users/',{
-        cache: 'no-store',
+export async function registerUser({ username, email, password }) {
+    return authRequest('/api/auth/register', {   
         method: "POST",
-        headers: { "Content-Type": "application/json",},
         body: JSON.stringify({
-            username: params.username,
-            email: params.email,
-        })
+            name: username, email, password,
+        }),
+    });
+}
+
+export async function loginUser({ email, password }) {
+    return authRequest('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
+    });
+}
+
+export async function getCurrentUser() {
+    return authRequest('/api/auth/me');
+}
+
+export async function logoutUser() {
+    return authRequest('/api/auth/logout', {
+        method: 'POST',
+    }, true);
+}
+
+async function authRequest(path, options = {}, allowNoContent = false) {
+    const res = await fetch(`${API_ORIGIN}${path}`, {
+        ...options,
+        credentials: 'include',
+        cache: 'no-store',
+        headers: {
+            'Content-Type': 'application/json',
+            ...options.headers,
+        },
     });
 
-    if (!res.ok) {
-        const body = await res.json();
-
-        const details = body.error?.details;
-
-        if (details) {
-            throw new Error(Object.values(details).join(' '));
-        }
-
-        throw new Error(body.error?.message || 'Could not create user.');
+    if (allowNoContent && res.status === 204) {
+        return null;
     }
+    const body = await res.json().catch(() => ({}));
 
-    
-
-    const body = await res.json();
+    if (!res.ok) {
+        throw new Error(body.error?.message || 'Authentication failed.');
+    }
     return body.data;
 }

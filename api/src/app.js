@@ -2,6 +2,7 @@
 
 import path from 'node:path';
 import express from 'express';
+import helmet from 'helmet';
 import { requestLogger } from './middleware/request-logger.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
@@ -13,9 +14,14 @@ import { usersRouter } from './routes/users.routes.js';
 import { testRouter } from './routes/test.routes.js';
 
 import { sessionMiddleware } from './session.js';
+import { authRouter } from './routes/auth.routes.js';
+
+
 
 
 export const app = express();
+
+app.use(helmet());
 
 // Express runs routes top to bottom, order matters
 app.use(requestLogger);
@@ -29,6 +35,11 @@ app.use((req, res, next) => {
   res.header("Access-Control-Allow-Origin", "http://localhost:3000");
   res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.header("Access-Control-Allow-Credentials", "true");
+
+  if (req.method ==="OPTIONS") {
+    return res.sendStatus(204);
+  }
   next();
 });
 
@@ -41,6 +52,7 @@ app.use('/api/favourites', favouritesRouter);
 app.use('/api/artwork', artworkRouter);
 app.use('/api/test', testRouter);
 
+app.use('/api/auth', authRouter);
 
 // Must stay last
 app.use(notFound); // Catches anything no route matches

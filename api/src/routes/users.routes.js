@@ -2,7 +2,7 @@
 import { Router } from 'express';
 import { register, me, login, logout, deleteUser, listUsers, getUser, updateUser, getSingleUser } from '../controllers/users.controllers.js';
 import { requireAuth } from '../middleware/require-auth.js';
-
+import { registerLimiter, loginLimiter } from '../middleware/auth-rate-limit.js';
 
 // Paths are relative to where the router is mounted in app.js
 // For users, that is /api/users
@@ -12,8 +12,8 @@ export const usersRouter = Router();
 
 usersRouter.get('/', listUsers); // eg. curl.exe -X GET http://localhost:4000/api/users/?q=1
 usersRouter.get('/:id', getUser); // eg. curl.exe -X GET http://localhost:4000/api/users/67c7ccd6-2f95-4a34-a059-98c309bcfe82
-usersRouter.post('/register', register);
-usersRouter.post('/login', login);
+usersRouter.post('/register', registerLimiter, register);
+usersRouter.post('/login', loginLimiter, login);
 usersRouter.post('/logout', logout);
 usersRouter.get('/me', requireAuth, me);
 
