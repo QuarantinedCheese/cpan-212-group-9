@@ -11,7 +11,6 @@ if (!API_ORIGIN) {
 }
 
 // Replace with proper USER_ID once authentication is implemented
-let USER_ID = 'Does not matter right now'
 
 export default function FavouriteButton({ artwork }) {
     const [message, setMessage] = useState("");
@@ -24,9 +23,11 @@ export default function FavouriteButton({ artwork }) {
                 const savedFavourite = await VerifyFavourite(artwork);
                 console.log('Saved: ' + savedFavourite)
                 setFavourite(savedFavourite || null);
+                setMessage("");
 
             } catch (error) {
                 setMessage(error.message);
+                setFavourite(null);
 
             } finally {
                 setLoading(false);
@@ -46,11 +47,13 @@ export default function FavouriteButton({ artwork }) {
             if (favourite) {
             
                 const response = await fetch(`${API_ORIGIN}/api/favourites/${favourite.id}`, {
-                    method: "DELETE" }
+                    method: "DELETE",
+                    credentials: "include", }
                 );
 
                 if (!response.ok) {
-                    throw new Error("Could not remove favourite.");
+                    const result = await response.json().catch(() => ({}));
+                    throw new Error(result.error?.message || "Could not remove favourite.");
                 }
 
                 setFavourite(null);
@@ -58,13 +61,13 @@ export default function FavouriteButton({ artwork }) {
             } else {
                 const res = await fetch(API_ORIGIN + "/api/favourites", {
                     method: "POST",
+                    credentials: "include",
                     headers: { "Content-Type": "application/json",},
 
                     body: JSON.stringify({
                         instituteID: artwork.id,
                         title: artwork.title,
                         artist: artwork.artist,
-                        userId: USER_ID,
                         notes: "",
 
                     }),
@@ -105,7 +108,8 @@ export default function FavouriteButton({ artwork }) {
             </button>
             <p className={styles.message}>{message}</p>
 
-            {favourite ? <Link href={`/artworks/edit/${artwork.id}`}>Edit Notes</Link> : null}
-        </div>
+            {favourite && ( <Link href={`/artworks/edit/${artwork.id}`}>Edit Notes</Link>
+         )}
+    </div>
     );
 };

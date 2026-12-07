@@ -4,7 +4,7 @@ if (!API_ORIGIN) {
 }
 
 // Returns all of a user's favourites
-export async function getUserFavourites(params = {}) {
+export async function getUserFavourites(params = {}, cookieHeader) {
     const url = new URL(`${API_ORIGIN}/api/favourites`);
 
     if (params.search) {
@@ -22,6 +22,7 @@ export async function getUserFavourites(params = {}) {
     const res = await fetch(url, {
         credentials: 'include',
         cache: 'no-store',
+        headers: cookieHeader ? { Cookie: cookieHeader } : {},
     });
 
     const body = await res.json().catch(() => ({}));
@@ -34,11 +35,13 @@ export async function getUserFavourites(params = {}) {
 }
 
 // PATCH a favourite item
-export async function patchFavouriteNotes({params}) {
+export async function patchFavouriteNotes({params, cookieHeader}) {
     const res = await fetch(API_ORIGIN + "/api/favourites/" + params.id, {
         method: "PATCH",
         credentials: 'include',
-        headers: { "Content-Type": "application/json",},
+        headers: { "Content-Type": "application/json",
+            ...(cookieHeader ? { Cookie: cookieHeader } : {}),
+        },
         body: JSON.stringify({
             notes: params.notes,
         }),
@@ -54,8 +57,8 @@ export async function patchFavouriteNotes({params}) {
     return body.data;
 }
 
-export async function VerifyFavourite(artwork) {
-    const favourites = await getUserFavourites();
+export async function VerifyFavourite(artwork, cookieHeader) {
+    const favourites = await getUserFavourites({}, cookieHeader);
 
     return favourites.find(
         (item) => item.instituteID === artwork.id

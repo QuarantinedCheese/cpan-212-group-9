@@ -3,6 +3,8 @@ import ArtworkEdit from "@/app/components/edit-artwork";
 import { notFound } from "next/navigation";
 import { getArtworkById } from "@/app/lib/artworks";
 import { VerifyFavourite, patchFavouriteNotes } from "@/app/lib/favourites";
+import { cookies } from "next/headers";
+
 
 export const instant = false;
 
@@ -14,8 +16,14 @@ export default async function editPage({params}) {
     if (!artwork){
         notFound();
     }
+
+    const cookieStore = await cookies();
+    const cookieHeader = cookieStore
+    .getAll()
+    .map(cookie => `${cookie.name}=${cookie.value}`)
+    .join("; ");
     // Find the fav'd version of the piece
-    const faved = await VerifyFavourite(artwork)
+    const faved = await VerifyFavourite(artwork, cookieHeader);
     if (!faved){
         notFound();
     }
@@ -23,8 +31,14 @@ export default async function editPage({params}) {
     const handleSave = async (notes) => {
         "use server";
         // TODO: call a fetch function that updates saved notes
-        const result = await patchFavouriteNotes({params: {notes: notes, id: faved.id}})
-    }
+        const cookieStore = await cookies();
+        const cookieHeader = cookieStore
+        .getAll()
+        .map(cookie => `${cookie.name}=${cookie.value}`)
+        .join("; ");
+
+        await patchFavouriteNotes({params: {notes, id: faved.id,}, cookieHeader,});
+    };
 
     return (
         <article>
@@ -38,5 +52,5 @@ export default async function editPage({params}) {
             
             <ArtworkEdit artwork={faved} handleSave={handleSave}/>
         </article>
-    )
+    );
 }
