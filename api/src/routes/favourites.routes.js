@@ -8,7 +8,7 @@ import { requireAuth } from '../middleware/require-auth.js';
 export const favouritesRouter = Router();
 
 // - /api/favourites
-favouritesRouter.get('/', findFavouritesController);
+favouritesRouter.get('/', requireAuth, findFavouritesController);
 favouritesRouter.get('/:id', getFavouriteById);
 favouritesRouter.post('/', requireAuth, createFavouriteController);
 favouritesRouter.patch('/:id', requireAuth, updateFavouriteController);

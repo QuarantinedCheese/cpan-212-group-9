@@ -38,7 +38,7 @@ export async function findFavouritesController (req, res) {
         });
     }
     
-    const { userId } = req.query;
+    const userId = req.user._id;
     const { search } = req.query;
     const { sort } = req.query;
 
@@ -92,7 +92,11 @@ export async function getFavouriteById(req, res) {
 
 export async function updateFavouriteController (req, res) {
     const existing = await Favourite.findById(req.params.id);
-    checkUser(existing, req.userId);
+
+    if (!existing) {
+        throw new HttpError(404, "Favourite not found.");
+    }
+    checkUser(existing, req.user);
 
     const favourite = await Favourite.findByIdAndUpdate(req.params.id, req.body,
         {
@@ -100,23 +104,20 @@ export async function updateFavouriteController (req, res) {
             runValidators: true,
         }
     ).populate("userId");
-    
 
-    if (!favourite) {
-        throw new HttpError(404, "Favourite not found.");
-    }
-    res.json({ data: favourite});
+    res.json({ data : favourite });
 }
+    
 
 export async function deleteFavouriteController(req, res) {
     const existing = await Favourite.findById(req.params.id);
-    checkUser(existing, req.userId);
-    
-    const deleted = await Favourite.findByIdAndDelete(req.params.id);
 
-    if (!deleted) {
+    if (!existing) {
         throw new HttpError(404, "Favourite not found.");
     }
+    checkUser(existing, req.user);
+    
+    await Favourite.findByIdAndDelete(req.params.id);
     res.status(204).end();
 }
 
