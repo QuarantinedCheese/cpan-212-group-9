@@ -10,12 +10,12 @@ if (!API_ORIGIN) {
     API_ORIGIN = 'http://localhost:4000';
 }
 
-// Replace with proper USER_ID once authentication is implemented
 
 export default function FavouriteButton({ artwork }) {
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(true);
     const [favourite, setFavourite] = useState(null);
+    const [authRequired, setAuthRequired] = useState(false);
 
     useEffect(() => {
         async function checkFavourite() {
@@ -26,9 +26,14 @@ export default function FavouriteButton({ artwork }) {
                 setMessage("");
 
             } catch (error) {
-                setMessage(error.message);
-                setFavourite(null);
-
+                if (error.message === "Log in to do this") {
+                    setAuthRequired(true);
+                    setMessage("Please log in to add favourites.");
+                } else {
+                    setMessage(error.message);
+                }
+                    setFavourite(null);
+            
             } finally {
                 setLoading(false);
             }
@@ -90,12 +95,23 @@ export default function FavouriteButton({ artwork }) {
                 setMessage("Added to favourites!");
             }
         } catch (error) {
+            if (error.message === "Log in to do this") {
+                setAuthRequired(true);
+                setMessage("Please log in to manage your favourites.");
+            } else {
             setMessage(error.message);
+            }
         } finally {
             setLoading(false);
         }
     }
     return (
+        authRequired ? (
+            <div className={styles.container}>
+                <p>Please log in to manage your favourites.</p>
+                <Link href="/login">Login</Link>
+            </div>
+    ) : (
         <div className={styles.container}>
             <button
             className={styles.button}
@@ -111,5 +127,6 @@ export default function FavouriteButton({ artwork }) {
             {favourite && ( <Link href={`/artworks/edit/${artwork.id}`}>Edit Notes</Link>
          )}
     </div>
-    );
-};
+    )
+);
+}
