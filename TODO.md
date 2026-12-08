@@ -12,31 +12,19 @@ Eg:
 Non-milestone specific items, anything that isn't really required, but should be done
 
 * Proper CSS styling
-  * Home Page
-  * Browse Page
-  * Art Detail Page
-  * Login Page
+  * Browse Page - Needs similar cards to browse page
   * Notes Editing Page
 * 
 
 ## M5
 Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/docs/3dbba291-e3c7-4289-a0a6-a3d2d19fb881/).
 
-* **No secrets in the repo.** - Everyone
-  * No passwords, connection strings, API keys or session secrets anywhere in the repo or its commit history.
-  * Both .env.example files list every variable with fake values.
-  * If a real secret was ever committed, you changed it (new Atlas password, new key) and the README says so in one line.
-* Frontend auth.
-  * Register and login pages that show the API's error messages, a logout button, and a header that shows whether you're signed in.
-  * Pages that need a signed-in user (at least create and edit) send you to the login page when you're signed out.
-* `helmet()` is applied to the Express app.
-* Rate limiting.
-  * express-rate-limit (using limit, not max) on the register and login routes, returning 429 when the limit is hit.
+
 * curl tests, README.
   * The Testing section in api/README.md adds the auth requests, one that gets a 401 and one that gets a 403.
   * They use a cookie jar (`-c jar.txt` `-b jar.txt`) and run top to bottom after npm run seed.
   * In Windows, run these in Git Bash. The README lists the new environment variables.
-* CONTRIBUTIONS.md has an M5 section. - Everyone as needed
+
 
 
 ### M5 Completed
@@ -59,3 +47,14 @@ Initialised based on the M5 checklist [in the docs](https://docs.dorzairi.com/do
   * Every route that creates, updates or deletes data needs a signed-in user and returns 401 without one.
 * Ownership or roles. - Ethan
   * Only that user (or an admin, if your app has an admin role) can update or delete it; anyone else gets a 403.
+* Frontend auth.
+  * Register and login pages that show the API's error messages, a logout button, and a header that shows whether you're signed in.
+  * Pages that need a signed-in user (at least create and edit) send you to the login page when you're signed out.
+* `helmet()` is applied to the Express app.
+* Rate limiting.
+  * express-rate-limit (using limit, not max) on the register and login routes, returning 429 when the limit is hit.
+* **No secrets in the repo.** - Everyone
+  * No passwords, connection strings, API keys or session secrets anywhere in the repo or its commit history.
+  * Both .env.example files list every variable with fake values.
+  * If a real secret was ever committed, you changed it (new Atlas password, new key) and the README says so in one line.
+* CONTRIBUTIONS.md has an M5 section. - Everyone as needed
