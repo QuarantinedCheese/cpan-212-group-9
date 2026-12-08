@@ -92,10 +92,10 @@
 - Updated the header to display the logged-in user's info and provide logout functionality
 - Integrated session-based authentication
 - Updated the favourite button to handle authenticated users
--Protected edit notes page
--Implemented helmet security
--Implemented rate limiting for registration and login
--Tested rate limiting, authentication responses, and helmet security
+- Protected edit notes page
+- Implemented helmet security
+- Implemented rate limiting for registration and login
+- Tested rate limiting, authentication responses, and helmet security
 
 *Ethan Pothier*
 * Added password field to user models
