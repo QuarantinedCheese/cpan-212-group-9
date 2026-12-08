@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "./login-form.module.css";
-import { getUsers, registerUser } from "../lib/users";
+import { getUsers, registerUser, loginUser } from "../lib/users";
 
 
 // TODO: IN M5, WE WILL NEED AUTHENTICATION HERE
@@ -38,12 +38,12 @@ export default function LoginForm() {
             return;
         }
         // LOGGING IN
-        if (!createAcct && !formData.username) {
+        if (createAcct && !formData.username) {
             setMessage("Username must be provided.");
             return;
         }
 
-        if (!createAcct && !formData.password.length < 8) {
+        if (createAcct && !formData.password.length < 8) {
             setMessage("Password must be at least 8 characters.");
             return;
         }
