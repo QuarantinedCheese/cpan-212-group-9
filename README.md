@@ -30,14 +30,3 @@ If any issues persist, double check environment variables.
 
 # M3 Walkthrough
 https://youtu.be/hnUw5Ov5w4M
-
-# M5 Testing
-Login test cURL:
-```
-curl -i -c jar.txt -X POST http://localhost:4000/api/auth/login \
--H "Content-Type: application/json" \
--d '{"email":"test123@example.com","password":"password123"}'
-```
-
-/me test cURL with invalid cookie, returns 'login to do this'
-`curl -i -b jar.txt http://localhost:4000/api/auth/me`
