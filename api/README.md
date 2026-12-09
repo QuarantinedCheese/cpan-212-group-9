@@ -87,3 +87,17 @@ DELETE: `curl -XDELETE 'http://localhost:4000/api/favourites/:id'`
 ### Artwork
 GET: `curl -XGET 'http://localhost:4000/api/favourites/?q=hoku`\
 GET (with ID) `curl -XGET 'http://localhost:4000/api/favourites/:id`:
+
+# M5 Testing
+Login test cURL:
+```
+curl -i -c jar.txt -X POST http://localhost:4000/api/auth/login \
+-H "Content-Type: application/json" \
+-d '{"email":"test123@example.com","password":"password123"}'
+```
+/me test cURL with invalid cookie, returns 'login to do this' `curl -i -b jar.txt http://localhost:4000/api/auth/me`
+for log in `curl -i http://localhost:4000/api/auth/me` 
+checking current user `curl -i -b jar.txt http://localhost:4000/api/auth/me`
+logout test: `curl -i -b jar.txt -c jar.txt -X POST http://localhost:4000/api/auth/me`
+helmet security header `curl -I http://localhost:4000/api/health`
+protected favourite api `curl -i http://localhost:4000/api/favourites` 
