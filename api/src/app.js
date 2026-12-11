@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { requestLogger } from './middleware/request-logger.js';
 import { notFound } from './middleware/not-found.js';
 import { errorHandler } from './middleware/error-handler.js';
+import mongoose from 'mongoose';
 
 // Router imports
 import { favouritesRouter } from './routes/favourites.routes.js';
@@ -44,7 +45,11 @@ app.use((req, res, next) => {
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+  if (mongoose.connection.readyState !== 1) {
+    res.status.json({ status: 'error', database: 'disconnected' });
+  } else {
+    res.json({ status: 'ok', database: 'connected'});
+  }
 });
 // This is how Express knows what to do with each path
 app.use('/api/users', usersRouter);
