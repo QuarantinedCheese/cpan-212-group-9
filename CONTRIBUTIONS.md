@@ -105,3 +105,12 @@
 * Changed routes to no longer use outdated validation methods
 * requireAuth for all favourite creating, editing, and deletion.
 * Added checks to ensure the user is allowed to edit or delete a favourite.
+
+*Autumn Gun-Munro*
+* Redesigned the frontend with a responsive dark theme, turquoise accents, and updated navigation and buttons
+* Improved the login and favourites page layouts
+* Updated artwork browsing with live Art Institute of Chicago data, search, and pagination
+* Redesigned artwork cards and detail pages to display artwork images and metadata
+* Added an image proxy to load artwork images reliably
+* Removed placeholder artwork data and switched artwork lookups to the live API
+* Tested artwork listing, search, detail, and unknown-artwork response
