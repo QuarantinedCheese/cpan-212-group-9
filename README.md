@@ -30,3 +30,7 @@ If any issues persist, double check environment variables.
 
 # M3 Walkthrough
 https://youtu.be/hnUw5Ov5w4M
+
+# Beyond The Checklist
+a toggle for light/dark mode by Autumn
+demo:
