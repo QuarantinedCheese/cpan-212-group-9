@@ -114,3 +114,19 @@
 * Added an image proxy to load artwork images reliably
 * Removed placeholder artwork data and switched artwork lookups to the live API
 * Tested artwork listing, search, detail, and unknown-artwork response
+
+# M6: Deployment
+
+*Kristine May Garcia*
+
+*Ethan Pothier*
+
+*Autumn Gun-Munro*
+* Redesigned the home page with a random artwork feature
+* Added a full collection random artwork API endpoint and updated the randomizer button
+* Applied consistent responsive design for desktop and mobile
+* Updated favourites to use the same card grid and card layout as browse
+* Improved loading, empty, and error states.
+* Fixed header and page spacing issues
+* Fixed form validation and pagination layout
+* Added toggle for theme change light/dark mode
