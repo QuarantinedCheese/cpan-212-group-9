@@ -129,4 +129,5 @@
 * Improved loading, empty, and error states.
 * Fixed header and page spacing issues
 * Fixed form validation and pagination layout
-* Added toggle for theme change light/dark mode
+* Beyond the checklist: Added toggle for theme change light/dark mode
+* API on render
