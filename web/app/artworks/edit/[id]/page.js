@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getArtworkById } from "@/app/lib/artworks";
 import { VerifyFavourite, patchFavouriteNotes } from "@/app/lib/favourites";
 import { cookies } from "next/headers";
+import styles from "@/app/components/edit-artwork.module.css";
 
 
 export const instant = false;
@@ -50,16 +51,21 @@ export default async function editPage({params}) {
     };
 
     return (
-        <article>
+        <>
             <PageHeader />
-            <h2>Artwork</h2>
-            <h1>{artwork.title}</h1>
-            <p>{artwork.shortDescription}</p>
-            <p>Artist: {artwork.artist}</p>
-            <p>Date: {artwork.date}</p>
-            <p>Location: {artwork.creationLocation}</p>
-            
-            <ArtworkEdit artwork={faved} handleSave={handleSave}/>
-        </article>
+            <main className={styles.page}>
+                <article className={styles.editCard}>
+                    <p className={styles.eyebrow}>Favourite notes</p>
+                    <h1>{artwork.title}</h1>
+                    {artwork.shortDescription && <p>{artwork.shortDescription}</p>}
+                    <dl className={styles.metadata}>
+                        <div><dt>Artist</dt><dd>{artwork.artist}</dd></div>
+                        <div><dt>Date</dt><dd>{artwork.date}</dd></div>
+                        <div><dt>Location</dt><dd>{artwork.creationLocation}</dd></div>
+                    </dl>
+                    <ArtworkEdit artwork={faved} handleSave={handleSave}/>
+                </article>
+            </main>
+        </>
     );
 }

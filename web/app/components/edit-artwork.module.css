@@ -1,0 +1,92 @@
+.page {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.editCard {
+    width: min(100%, 760px);
+    max-height: calc(100dvh - 8rem);
+    overflow: hidden;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.editCard h1 {
+    margin: 0.25rem 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.metadata {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.metadata div {
+    min-width: 0;
+}
+
+.metadata dt {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.metadata dd {
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.editCard textarea {
+    height: clamp(7rem, 20vh, 10rem);
+    min-height: 7rem;
+    margin: 0.25rem 0 0.75rem;
+    resize: vertical;
+}
+
+.editCard button {
+    min-width: 7rem;
+}
+
+.editCard p {
+    color: var(--muted);
+}
+
+.wordCount {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+    .editCard {
+        max-height: calc(100dvh - 9.5rem);
+    }
+
+    .metadata {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0.75rem 0;
+        padding: 0.65rem 0;
+    }
+
+    .editCard textarea {
+        height: 7rem;
+        min-height: 7rem;
+    }
+}

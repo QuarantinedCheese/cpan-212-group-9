@@ -5,17 +5,26 @@ import styles from "./edit-artwork.module.css";
 
 export default function ArtworkEdit({artwork, handleSave}) {
     const [notes, setNotes] = useState(artwork.notes);
-    const maxChars = 2000;
-    const [charsLeft, setCharsLeft] = useState(maxChars);
-    const [saved, setSaved] = useState(true);
+    const [status, setStatus] = useState("No changes yet");
+
+    const wordCount = notes.trim()
+        ? notes.trim().split(/\s+/).length
+        : 0;
 
     const handleChange = (e) => {
         const n = e.target;
         setNotes(n.value);
-        setSaved(false);
+        setStatus("Changes not saved");
+    }
 
-        // Adjust chars left
-        setCharsLeft(maxChars - [...n.value].length);
+    async function handleSaveNotes() {
+        setStatus("Saving...");
+        try {
+            await handleSave(notes);
+            setStatus("Changes saved!");
+        } catch (error) {
+            setStatus(error.message || "Could not save changes");
+        }
     }
 
     return (
@@ -23,15 +32,13 @@ export default function ArtworkEdit({artwork, handleSave}) {
         <textarea
             value={notes}
             onChange={handleChange}
+            maxLength={2000}
         ></textarea>
         <button
-            onClick={() => {
-                handleSave(notes);
-                setSaved(true)
-            }}
+            onClick={handleSaveNotes}
         >Save</button>
-        <p>{charsLeft}</p>
-        <p>{saved ? "Changes saved!" : "Changes not saved!"}</p>
+        <p className={styles.wordCount}>Word count: {wordCount}</p>
+        <p role="status">{status}</p>
         </>
     )
 }

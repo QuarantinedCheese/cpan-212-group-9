@@ -28,6 +28,19 @@ export async function getArtworks(query = "", page = 1) {
 } // end get artworks
 
 
+// Loads one randomly selected artwork from the API
+export async function getRandomArtwork() {
+    const res = await fetch(API_ORIGIN + '/api/artwork/random', { cache: 'no-store' });
+
+    if (!res.ok) {
+        throw new Error('The API answered ' + res.status + ' when loading a random artwork.');
+    }
+
+    const body = await res.json();
+    return body.data;
+}
+
+
 // Loads one artwork
 export async function getArtworkById(id) {
     const res = await fetch(API_ORIGIN + '/api/artwork/' + id, { cache: 'no-store' });

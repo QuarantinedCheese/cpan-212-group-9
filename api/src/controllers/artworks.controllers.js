@@ -1,8 +1,17 @@
-import { fetchExternalSearch, fetchExternalList, fetchExternalById, fetchExternalImage } from '../data/artwork.js';
+import { fetchExternalSearch, fetchExternalList, fetchExternalById, fetchExternalImage, fetchExternalRandom } from '../data/artwork.js';
 import { HttpError } from '../utils/http-error.js';
 
 const IMAGE_ID_PATTERN = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const ARTWORKS_PER_PAGE = 16;
+
+export async function getRandomArtwork(req, res, next) {
+    try {
+        const artwork = await fetchExternalRandom();
+        return res.json({ data: artwork });
+    } catch (err) {
+        next(err);
+    }
+}
 
 export async function listArtworks(req, res, next) {
     try {

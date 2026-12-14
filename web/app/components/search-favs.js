@@ -1,48 +1,83 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getUserFavourites } from "@/app/lib/favourites";
-import Image from "next/image";
+import { getArtworkById } from "@/app/lib/artworks";
 import styles from "./search.module.css";
 
+function formatDate(date) {
+    return new Date(date).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+    });
+}
 
-function ArtworksList({favourites}) {
-    
-    const formatDate = (date) => {
-        date = new Date(date);
-        const dateStr = date.toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-        const timeStr = date.toLocaleTimeString("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: false,
-            timeZoneName: "short",
-            timeZone: "America/New_York"
-        })
-        return `${dateStr}, ${timeStr}`
-    };
+function FavouriteCard({ favourite }) {
+    const [artwork, setArtwork] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function loadArtwork() {
+            try {
+                setArtwork(await getArtworkById(favourite.instituteID));
+            } catch (error) {
+                setArtwork(null);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadArtwork();
+    }, [favourite.instituteID]);
 
     return (
-        <ul>
-            {favourites.map((artwork) => (
-                <li key={artwork.id}>
-                    {/* <img
-                        src={artwork.imageUrl}
-                        alt={artwork.imageUrl}
-                        referrerPolicy="no-referrer"
-                    /> */}
-                    <h2>
-                    <Link href={`/artworks/${artwork.instituteID}`}>
-                        {artwork.title}
+        <li className={styles.card}>
+            {loading ? (
+                <div className={styles.imageFallback} role="status">Loading artwork...</div>
+            ) : artwork?.imageId ? (
+                <img
+                    className={styles.image}
+                    src={`/api/artwork/image/${artwork.imageId}`}
+                    alt={artwork.title || favourite.title}
+                    loading="lazy"
+                />
+            ) : (
+                <div className={styles.imageFallback}>Image unavailable</div>
+            )}
+            <div className={styles.cardContent}>
+                <h2 className={styles.artworkTitle}>
+                    <Link href={`/artworks/${favourite.instituteID}`}>
+                        {artwork?.title || favourite.title}
                     </Link>
-                    </h2>
-                    <p>Artist: {artwork.artist}</p>
-                    <p>Faved: {formatDate(artwork.createdAt)}</p>
-                </li>
+                </h2>
+                <p className={styles.metadata}>
+                    <strong>Artist:</strong> {artwork?.artist || favourite.artist || "N/A"}
+                </p>
+                {(artwork?.date || favourite.createdAt) && (
+                    <p className={styles.metadata}>
+                        <strong>Date:</strong> {artwork?.date || formatDate(favourite.createdAt)}
+                    </p>
+                )}
+                {artwork?.classification && (
+                    <p className={styles.metadata}>
+                        <strong>Type:</strong> {artwork.classification}
+                    </p>
+                )}
+                <Link className={styles.editLink} href={`/artworks/edit/${favourite.instituteID}`}>
+                    Edit notes
+                </Link>
+            </div>
+        </li>
+    );
+}
+
+function ArtworksList({favourites}) {
+    return (
+        <ul className={styles.favouritesList}>
+            {favourites.map((artwork) => (
+                <FavouriteCard favourite={artwork} key={artwork.id} />
             ))}
 
         </ul>
@@ -55,6 +90,7 @@ export default function FavouritesSearch() {
     const [searchBy, setSearchBy] = useState(search);
     const [favourites, setFavourites] = useState(null);
     const [message, setMessage] = useState('');
+    const [loading, setLoading] = useState(true);
     
     const defaultSort = {
         title: false,
@@ -67,6 +103,7 @@ export default function FavouritesSearch() {
     useEffect( () => {
         async function loadFavs() {
             setMessage('');
+            setLoading(true);
 
             // Define sorted
             let sorted;
@@ -91,7 +128,10 @@ export default function FavouritesSearch() {
                     setFavourites(null);
                 }
             } catch (error) {
-                setMessage("Failed to load artworks, try again later.");
+                setFavourites(null);
+                setMessage(error.message || "Failed to load favourites. Please try again.");
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -165,9 +205,23 @@ export default function FavouritesSearch() {
             </div>
         </div>
 
-        <Suspense fallback={<p>Loading artworks...</p>}>
-            {favourites ? <ArtworksList favourites={favourites}/> : <p className={styles.emptyState}>No favourites available.</p>}
-        </Suspense>
+        {loading ? (
+            <div className="statusState" role="status" aria-live="polite">
+                <strong>Loading favourites...</strong>
+            </div>
+        ) : message ? (
+            <div className="statusState statusStateError" role="alert">
+                <strong>Couldn’t load favourites</strong>
+                <span>{message}</span>
+            </div>
+        ) : !favourites || favourites.length === 0 ? (
+            <div className="statusState" role="status">
+                <strong>No items yet</strong>
+                <span>You haven’t added any favourites.</span>
+            </div>
+        ) : (
+            <ArtworksList favourites={favourites}/>
+        )}
         </>
     );
 }

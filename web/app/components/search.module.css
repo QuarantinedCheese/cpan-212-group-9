@@ -46,6 +46,72 @@
   transform: translateY(-2px);
 }
 
+.favouritesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.favouritesList li {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+}
+
+.card {
+  overflow: hidden;
+}
+
+.image,
+.imageFallback {
+  display: flex;
+  width: 100%;
+  height: 15rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+}
+
+.image {
+  padding: 0.75rem;
+  object-fit: contain;
+}
+
+.imageFallback {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem;
+}
+
+.artworkTitle {
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.metadata {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.editLink {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 @media (max-width: 640px) {
   .controls {
     align-items: stretch;

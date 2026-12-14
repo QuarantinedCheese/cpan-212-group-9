@@ -1,11 +1,11 @@
-import Link from 'next/link';
-
 // Shown for any URL that doesn't match a page, and whenever a page calls notFound().
 export default function NotFound() {
   return (
-    <section>
-      <h1>Page not found</h1>
-      <p>That page or artwork does not exist. The URL may be incorrect or the artwork you were trying to visit was removed.</p>
-    </section>
+    <main>
+      <section className="statusState" role="alert">
+        <strong>Page not found</strong>
+        <span>That page or artwork does not exist. Check the address or browse the collection.</span>
+      </section>
+    </main>
   );
 }

@@ -6,7 +6,9 @@ export default function Loading() {
     <>
       <PageHeader />
       <main>
-        <p role="status">Loading artwork...</p>
+        <div className="statusState" role="status" aria-live="polite">
+          <strong>Loading artwork...</strong>
+        </div>
       </main>
     </>
   );
