@@ -8,14 +8,6 @@ Eg:
 * Example item. - Ethan
   * Blah blah blah.
 
-## General
-Non-milestone specific items, anything that isn't really required, but should be done
-
-* Proper CSS styling
-  * Browse Page - Needs similar cards to browse page
-  * Notes Editing Page
-* 
-
 ## M6
 Initialised based on the M6 checklist [in the docs](https://docs.dorzairi.com/docs/3dbba291-e3c7-4289-a0a6-a3d2d19fb881/).
 
