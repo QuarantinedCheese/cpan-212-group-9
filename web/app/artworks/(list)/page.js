@@ -19,8 +19,12 @@ async function ArtworksList({ query, page }) {
     try {
         result = await getArtworks(query, page);
     } catch (error) {
-        
-        return <p className={styles.message}>Failed to load artworks. Please try again later.</p>;
+        return (
+            <div className="statusState statusStateError" role="alert">
+                <strong>Couldn’t load artworks</strong>
+                <span>{error.message || "Please try again later."}</span>
+            </div>
+        );
     }
 
     const { artworks, pagination } = result;
@@ -53,7 +57,10 @@ async function ArtworksList({ query, page }) {
                     ))}
                 </ul>
             ) : (
-                <p className={styles.message}>No artworks found on this page.</p>
+                <div className="statusState" role="status">
+                    <strong>No items yet</strong>
+                    <span>No artworks match this view.</span>
+                </div>
             )}
             <nav className={styles.pagination} aria-label="Artwork pages">
                 {page > 1 && (
@@ -114,7 +121,11 @@ async function BrowseContent({ searchParams }) {
                     <button type="submit">Search</button>
                 </form>
             </div>
-            <Suspense fallback={<p>Loading artworks...</p>}>
+            <Suspense fallback={
+                <div className="statusState" role="status">
+                    <strong>Loading artworks...</strong>
+                </div>
+            }>
                 <ArtworksList query={query} page={page} />
             </Suspense>
             </>
@@ -127,7 +138,11 @@ async function BrowseContent({ searchParams }) {
             <>
                 <PageHeader></PageHeader>
                 <main>
-                    <Suspense fallback={<p className={styles.message}>Loading artworks...</p>}>
+                    <Suspense fallback={
+                        <div className="statusState" role="status">
+                            <strong>Loading artworks...</strong>
+                        </div>
+                    }>
                         <BrowseContent searchParams={searchParams} />
                     </Suspense>
                 </main>

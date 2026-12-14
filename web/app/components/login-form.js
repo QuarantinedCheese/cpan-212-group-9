@@ -43,7 +43,7 @@ export default function LoginForm() {
             return;
         }
 
-        if (createAcct && !formData.password.length < 8) {
+        if (createAcct && formData.password.length < 8) {
             setMessage("Password must be at least 8 characters.");
             return;
         }
@@ -116,7 +116,7 @@ export default function LoginForm() {
                                 : "Login"}
                     </button>
 
-                    {message && <p>{message}</p>}
+                    {message && <p role="alert">{message}</p>}
 
                     <p>
                         {createAcct

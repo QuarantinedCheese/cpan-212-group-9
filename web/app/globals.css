@@ -1,15 +1,35 @@
 :root {
   color-scheme: dark;
-  --background: #0a0a0a;
-  --surface: #11191d;
-  --header-background: #171717;
-  --foreground: #e8f0ef;
-  --muted: #a4b4b3;
-  --accent: #7de3dc;
-  --accent-hover: #a2f0eb;
-  --border: #354448;
-  --button-background: #4a5559;
-  --button-background-hover: #3f7989;
+  --background: #090b0d;
+  --surface: #11171a;
+  --surface-elevated: #161f22;
+  --header-background: rgba(9, 11, 13, 0.96);
+  --foreground: #edf5f3;
+  --muted: #a8b7b5;
+  --accent: #82ddd4;
+  --accent-hover: #acf2e9;
+  --border: #34484b;
+  --danger: #ff9e9e;
+  --button-background: #31484c;
+  --button-background-hover: #82ddd4;
+  --shadow: 0 18px 48px rgb(0 0 0 / 30%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f6f5;
+  --surface: #ffffff;
+  --surface-elevated: #edf2f1;
+  --header-background: rgba(243, 246, 245, 0.96);
+  --foreground: #172220;
+  --muted: #60706d;
+  --accent: #82ddd4;
+  --accent-hover: #4fb8ae;
+  --border: #c7d4d1;
+  --danger: #b84d4d;
+  --button-background: #dce7e5;
+  --button-background-hover: #82ddd4;
+  --shadow: 0 18px 48px rgb(42 62 58 / 16%);
 }
 
 html {
@@ -56,11 +76,13 @@ textarea {
 }
 
 button {
-  padding: 0.55rem 0.9rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
   color: var(--foreground);
   background-color: var(--button-background);
   border: 1px solid var(--button-background);
-  border-radius: 6px;
+  border-radius: 8px;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -78,11 +100,13 @@ button:disabled {
 
 input:not([type="checkbox"]),
 textarea {
-  padding: 0.55rem 0.7rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
   color: var(--foreground);
   background-color: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 input[type="checkbox"] {
@@ -95,8 +119,8 @@ input[type="checkbox"] {
 }
 
 main {
-  width: min(1200px, 90%);
-  margin: 50px auto;
+  width: min(1200px, calc(100% - 2rem));
+  margin: 5.5rem auto 2rem;
 }
 main > h1 {
   font-size: 2rem;
@@ -109,10 +133,38 @@ main > p {
   color: var(--foreground);
 }
 
+.statusState {
+  display: grid;
+  min-height: 9rem;
+  place-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 1.25rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.statusState strong {
+  color: var(--foreground);
+  font-size: 1.05rem;
+}
+
+.statusStateError {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  color: var(--danger);
+}
+
+.statusStateError strong {
+  color: var(--danger);
+}
+
 @media (max-width: 760px) {
   main {
-    width: 92%;
-    margin: 6rem auto 2rem;
+    width: calc(100% - 2rem);
+    margin: 7.25rem auto 1.25rem;
   }
 
   main > h1 {
@@ -122,15 +174,6 @@ main > p {
 
   main > p {
     font-size: 1rem;
-  }
-
-  article {
-    width: 92%;
-    margin: 6rem auto 2rem;
-  }
-
-  article > h1 {
-    font-size: clamp(1.5rem, 7vw, 2rem);
   }
 
   article textarea {

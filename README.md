@@ -1,4 +1,15 @@
 # Art-Browser
+Art-Browser is a full-stack web application for discovering artwork using the Art Institute of Chicago API. It lets users explore randomized artworks on the homepage or browse the gallery, manage a personal favorites list which user can add notes on, and toggle between light and dark mode.
+
+
+insert 3 screenshots of deployed site here
+* live web and api urls here (the Vercel production domain; preview and deployment-specific Vercel URLs ask visitors to log in)
+* members and what each built
+* the tech stack
+* the test account
+* presentation video link
+* known problems (if any)
+* ai use section (if needed)
 
 Group #9
 * Ethan Pothier - QuarantinedCheese
@@ -30,3 +41,6 @@ If any issues persist, double check environment variables.
 
 # M3 Walkthrough
 https://youtu.be/hnUw5Ov5w4M
+
+# Beyond The Checklist
+* a toggle for light/dark mode by Autumn

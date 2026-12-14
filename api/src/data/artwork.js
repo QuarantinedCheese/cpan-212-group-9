@@ -141,6 +141,54 @@ export async function fetchExternalList(page = 1) {
     }
 }
 
+export async function fetchExternalRandom() {
+    const key = 'artwork_random_seed';
+    const cached = getCached(key);
+    let total;
+
+    if (cached) {
+        total = cached;
+    } else {
+        try {
+            const res = await fetch(
+                `${API_BASE}/artworks?fields=id,image_id&limit=1&page=1`,
+                { headers: HEADERS, signal: AbortSignal.timeout(5000) }
+            );
+            if (!res.ok) {
+                throw new HttpError(502, 'Artwork service unavailable.');
+            }
+
+            const json = await res.json();
+            total = json.pagination?.total;
+            if (!Number.isSafeInteger(total) || total < 1) {
+                throw new HttpError(502, 'Artwork service returned invalid pagination.');
+            }
+            setCache(key, total);
+        } catch (err) {
+            if (err.name === 'AbortError' || err.name === 'TimeoutError') {
+                throw new HttpError(504, 'Gateway Timeout');
+            }
+            if (err instanceof HttpError) throw err;
+            console.error('fetchExternalRandom seed failed:', err);
+            throw new HttpError(502, 'Artwork service unavailable.');
+        }
+    }
+
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+        const offset = Math.floor(Math.random() * total);
+        const page = Math.floor(offset / ARTWORKS_PER_PAGE) + 1;
+        const index = offset % ARTWORKS_PER_PAGE;
+        const artworks = await fetchExternalList(page);
+        const artwork = artworks[index];
+
+        if (artwork?.imageId) {
+            return artwork;
+        }
+    }
+
+    throw new HttpError(404, 'No artwork with an image was found.');
+}
+
 export async function fetchExternalSearch(query, page = 1) {
     const key = `search_${query.toLowerCase()}_page_${page}`;
     const cached = getCached(key);
