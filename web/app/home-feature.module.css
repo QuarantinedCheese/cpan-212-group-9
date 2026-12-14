@@ -8,6 +8,7 @@
 .card {
   display: grid;
   min-height: 0;
+  height: 100%;
   grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
   overflow: hidden;
   background-color: var(--surface);
@@ -43,10 +44,13 @@
   display: flex;
   min-width: 0;
   min-height: 0;
+  max-height: 100%;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.85rem;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 

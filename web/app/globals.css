@@ -15,6 +15,23 @@
   --shadow: 0 18px 48px rgb(0 0 0 / 30%);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f6f5;
+  --surface: #ffffff;
+  --surface-elevated: #edf2f1;
+  --header-background: rgba(243, 246, 245, 0.96);
+  --foreground: #172220;
+  --muted: #60706d;
+  --accent: #82ddd4;
+  --accent-hover: #4fb8ae;
+  --border: #c7d4d1;
+  --danger: #b84d4d;
+  --button-background: #dce7e5;
+  --button-background-hover: #82ddd4;
+  --shadow: 0 18px 48px rgb(42 62 58 / 16%);
+}
+
 html {
   height: 100%;
 }

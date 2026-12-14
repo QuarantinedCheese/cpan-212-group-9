@@ -12,6 +12,26 @@ export default function PageHeader() {
 
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [theme, setTheme] = useState("dark");
+
+    useEffect(() => {
+        const savedTheme = localStorage.getItem("art-browser-theme");
+        const initialTheme = savedTheme === "light" ? "light" : "dark";
+        document.documentElement.dataset.theme = initialTheme;
+
+        const frame = window.requestAnimationFrame(() => {
+            setTheme(initialTheme);
+        });
+
+        return () => window.cancelAnimationFrame(frame);
+    }, []);
+
+    function handleThemeToggle() {
+        const nextTheme = theme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        document.documentElement.dataset.theme = nextTheme;
+        localStorage.setItem("art-browser-theme", nextTheme);
+    }
 
     useEffect(() => {
         async function checkUser() {
@@ -49,6 +69,7 @@ export default function PageHeader() {
                 <Link href="/artworks"><h2> Browse </h2></Link>
                 <Link href="/favourites"><h2> Favourites </h2></Link>
             </nav>
+            <div className={styles.headerActions}>
             <div className={styles.authActions}>
                 {!loading && (
                     user ? (
@@ -66,6 +87,24 @@ export default function PageHeader() {
                 <Link href="/login" className={styles.authButton}>Login</Link>
                 )
             )}
+            </div>
+            <label className={styles.themeControl}>
+                <span className={styles.themeLabel}>
+                    {theme === "dark" ? "Dark" : "Light"}
+                </span>
+                <input
+                    className={styles.themeInput}
+                    type="checkbox"
+                    checked={theme === "light"}
+                    onChange={handleThemeToggle}
+                    aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                />
+                <span className={styles.themeTrack} aria-hidden="true">
+                    <span className={styles.themeThumb}>
+                        {theme === "dark" ? "☾" : "☀"}
+                    </span>
+                </span>
+            </label>
         </div>
     </header>
     );
