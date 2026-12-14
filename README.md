@@ -1,4 +1,14 @@
 # Art-Browser
+insert short description here
+
+insert 3 screenshots of deployed site here
+* live web and api urls here (the Vercel production domain; preview and deployment-specific Vercel URLs ask visitors to log in)
+* members and what each built
+* the tech stack
+* the test account
+* presentation video link
+* known problems (if any)
+* ai use section (if needed)
 
 Group #9
 * Ethan Pothier - QuarantinedCheese
@@ -32,4 +42,4 @@ If any issues persist, double check environment variables.
 https://youtu.be/hnUw5Ov5w4M
 
 # Beyond The Checklist
-a toggle for light/dark mode by Autumn
+* a toggle for light/dark mode by Autumn
