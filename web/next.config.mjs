@@ -1,4 +1,3 @@
-
 /** @type {import('next').NextConfig} */
 const API_ORIGIN = process.env.API_ORIGIN || 'http://localhost:4000';
 const nextConfig = {
@@ -16,8 +15,10 @@ const nextConfig = {
   },
 
   images: {
-    remotePatterns: [new URL('https://www.artic.edu/iiif/2/**')]
-  }
+    remotePatterns: [
+      new URL('https://www.artic.edu/iiif/2/**'),
+    ],
+  },
 };
 
 
