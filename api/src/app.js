@@ -22,6 +22,7 @@ import { authRouter } from './routes/auth.routes.js';
 
 export const app = express();
 
+app.set('trust proxy', 1);
 app.use(helmet());
 
 // Express runs routes top to bottom, order matters
