@@ -148,6 +148,16 @@ _Kristine May Garcia_
 
 _Ethan Pothier_
 
+* Updated api health endpoint to have it check the database
+* Implemented a clean shutdown protocol
+* Ensured that all requests finish before shutdown, unless they are taking too long
+* Ensured the protocol runs on SIGINT and SIGTERM
+* Ensured the Vercel build would not be allowed to run without `API_ORIGIN`
+* Seeded render database
+* Assisted with organising and planning workflow
+* Assisted with debugging
+* Went through checklist to ensure all necessary M6 features were implemented
+
 _Autumn Gun-Munro_
 
 - Redesigned the home page with a random artwork feature
