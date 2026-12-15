@@ -1,8 +1,3 @@
-let API_ORIGIN = process.env.API_ORIGIN;
-if (!API_ORIGIN) {
-    API_ORIGIN = 'http://localhost:4000';
-}
-
 // Load multiple users, with the option of searching
 export async function getUsers({username, search}) {
     // Check if username is being used
