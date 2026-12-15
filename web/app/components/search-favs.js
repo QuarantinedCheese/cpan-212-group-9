@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getUserFavourites } from "@/app/lib/favourites";
-import { getArtworkById } from "@/app/lib/artworks";
 import styles from "./search.module.css";
 
 function formatDate(date) {
@@ -21,7 +19,18 @@ function FavouriteCard({ favourite }) {
     useEffect(() => {
         async function loadArtwork() {
             try {
-                setArtwork(await getArtworkById(favourite.instituteID));
+                const response = await fetch(
+                    `/api/artwork/${favourite.instituteID}`,
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load artwork.");
+                }
+
+                const body = await response.json();
+                setArtwork(body.data);
+                
             } catch (error) {
                 setArtwork(null);
             } finally {
@@ -120,7 +129,28 @@ export default function FavouritesSearch() {
 
             try {
                 // Load favourites
-                const loadedFavourites = await getUserFavourites({search: searchBy, sort: sorted});
+                const params = new URLSearchParams();
+
+                if (searchBy) {
+                    params.set("search", searchBy);
+
+                }
+                if (sorted) {
+                    params.set("sort", sorted);
+                }
+
+                const response = await fetch(`/api/favourites?${params.toString()}`, {
+                    credentials: "include",
+                    cache: "no-store",
+                });
+
+                const body = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(body.error?.message || "Could not load favourites.");
+                }
+
+                const loadedFavourites = body.data;
 
                 if (loadedFavourites.length > 0) {
                     setFavourites(loadedFavourites);
