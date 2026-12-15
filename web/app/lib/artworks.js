@@ -1,8 +1,6 @@
 // Get the API
-let API_ORIGIN = process.env.API_ORIGIN;
-if (!API_ORIGIN) {
-    API_ORIGIN = 'http://localhost:4000';
-}
+const API_ORIGIN = process.env.API_ORIGIN || 'http://localhost:4000';
+
 
 // Loads a set of artworks from the API
 export async function getArtworks(query = "", page = 1) {

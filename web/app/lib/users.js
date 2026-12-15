@@ -69,7 +69,7 @@ export async function logoutUser() {
 }
 
 async function authRequest(path, options = {}, allowNoContent = false) {
-    const res = await fetch(`${API_ORIGIN}${path}`, {
+    const res = await fetch(path, {
         ...options,
         credentials: 'include',
         cache: 'no-store',

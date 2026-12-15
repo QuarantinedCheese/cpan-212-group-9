@@ -3,12 +3,6 @@
 import { useEffect, useState } from "react";
 import styles from "./favourite-button.module.css";
 import Link from "next/link";
-import { VerifyFavourite } from "../lib/favourites";
-
-let API_ORIGIN = process.env.API_ORIGIN;
-if (!API_ORIGIN) {
-    API_ORIGIN = 'http://localhost:4000';
-}
 
 
 export default function FavouriteButton({ artwork }) {
@@ -20,8 +14,23 @@ export default function FavouriteButton({ artwork }) {
     useEffect(() => {
         async function checkFavourite() {
             try {
-                const savedFavourite = await VerifyFavourite(artwork);
-                console.log('Saved: ' + savedFavourite)
+                const response = await fetch("/api/favourites", {
+                    credentials: "include",
+                    cache: "no-store",
+                });
+
+                const body = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(body.error?.message || "Could not load favourites.");
+                }
+
+                const savedFavourite = body.data.find(
+                    (item) => item.instituteID === artwork.id
+                );
+
+
+                
                 setFavourite(savedFavourite || null);
                 setMessage("");
 
@@ -51,7 +60,7 @@ export default function FavouriteButton({ artwork }) {
             // console.log("Artwork:", artwork);
             if (favourite) {
             
-                const response = await fetch(`${API_ORIGIN}/api/favourites/${favourite.id}`, {
+                const response = await fetch(`/api/favourites/${favourite.id}`, {
                     method: "DELETE",
                     credentials: "include", }
                 );
@@ -64,7 +73,7 @@ export default function FavouriteButton({ artwork }) {
                 setFavourite(null);
                 setMessage("Removed from Favourites!");
             } else {
-                const res = await fetch(API_ORIGIN + "/api/favourites", {
+                const res = await fetch("/api/favourites", {
                     method: "POST",
                     credentials: "include",
                     headers: { "Content-Type": "application/json",},
