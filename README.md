@@ -19,7 +19,7 @@ Art-Browser is a full-stack web application for discovering artwork using the Ar
 * Kristine May Garcia - kristinemayg-lgtm
   * Setup and deployed the live Vercel app
   * Implemented the base Favourites API handling
-  * Refactored API codebase to work with Mongoose
+  * Refactored API codebase to work with Mongoose with pagination, filters, and searching
 * Autumn Gun-Munro - bloodleafpuddle
   * Built the Art Institute of Chicago API integration, caching, timeouts, and image proxy
   * Implemented artwork search, pagination, detail views, and the random artwork feature
