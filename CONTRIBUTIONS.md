@@ -145,6 +145,7 @@ _Kristine May Garcia_
 - Tested account ownership restrictions, meaning that users cannot edit another user's favourites
 - Verified searching, sorting and reloading favourites work correctly
 - Tested protected page access after logging out and confirmed that users are redirected to login page
+- Updated the README.md for m6
 
 _Ethan Pothier_
 
