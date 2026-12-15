@@ -18,6 +18,7 @@ Art-Browser is a full-stack web application for discovering artwork using the Ar
   * Built the layout of the API to ensure consistency
 * Kristine May Garcia - kristinemayg-lgtm
   * Setup the live Vercel app
+  * Implemented major API improvements that allowed the app to work seamlessly with the mongoose database
 * Autumn Gun-Munro - bloodleafpuddle
   * Built the Art Institute of Chicago API integration, caching, timeouts, and image proxy
   * Implemented artwork search, pagination, detail views, and the random artwork feature
@@ -42,7 +43,7 @@ Email: testaccount@gmail.com\
 Password: testaccount123 
 
 ### Presentation
-
+[M6 Presentation](https://youtu.be/KEkLIiq8Xzs)
 
 ### Known Problems
 Artwork data availability - artworks may be missing from the API
