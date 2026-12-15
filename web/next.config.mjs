@@ -1,6 +1,3 @@
-if (process.env.NODE_ENV === 'production') {
-  throw new Error('API_ORIGIN is not set. On Vercel, add it under Settings -> Environment Variables, then redeploy.');
-}
 
 /** @type {import('next').NextConfig} */
 const API_ORIGIN = process.env.API_ORIGIN || 'http://localhost:4000';
