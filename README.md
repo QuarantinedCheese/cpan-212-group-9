@@ -43,7 +43,8 @@ Password: testaccount123
 
 
 ### Known Problems
-
+Artwork data availability - artworks may be missing from the API
+API unavalability - Some features may not load if API is unavailable
 
 ### Beyond The Checklist
 A light/dark mode toggle made by Autumn
