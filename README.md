@@ -13,12 +13,13 @@ Art-Browser is a full-stack web application for discovering artwork using the Ar
 
 ### The Team, Group 9:
 * Ethan Pothier - QuarantinedCheese
-  * Mainly responsible for repo organization, group organization, and initalizing milestones.
+  * Mainly responsible for repo organisation, group organisation, and initialising milestones.
   * Built the foundations of the User and Favourites model
   * Built the layout of the API to ensure consistency
 * Kristine May Garcia - kristinemayg-lgtm
-  * Setup the live Vercel app
-  * Implemented major API improvements that allowed the app to work seamlessly with the mongoose database
+  * Setup and deployed the live Vercel app
+  * Implemented the base Favourites API handling
+  * Refactored API codebase to work with Mongoose
 * Autumn Gun-Munro - bloodleafpuddle
   * Built the Art Institute of Chicago API integration, caching, timeouts, and image proxy
   * Implemented artwork search, pagination, detail views, and the random artwork feature
@@ -46,8 +47,9 @@ Password: testaccount123
 [M6 Presentation](https://youtu.be/KEkLIiq8Xzs)
 
 ### Known Problems
-Artwork data availability - artworks may be missing from the API
-API unavalability - Some features may not load if API is unavailable
+Artwork data availability - artworks may be missing from the API\
+API unavalability - Some features may not load if API is unavailable\
+After logging in, a page may still request the user log in, and a refresh or complete reset of the site may have to occur
 
 ### Beyond The Checklist
 A light/dark mode toggle made by Autumn
