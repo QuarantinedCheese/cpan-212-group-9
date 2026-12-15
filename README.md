@@ -3,10 +3,24 @@ Art-Browser is a full-stack web application for discovering artwork using the Ar
 
 
 insert 3 screenshots of deployed site here
+
+![homepage](image-1.png)
+![favourites page](image.png)
+![browse page](image-2.png)
+
 * live web and api urls here (the Vercel production domain; preview and deployment-specific Vercel URLs ask visitors to log in)
+
+Live Web App(Vercel): https://cpan-212-group-9.vercel.app
+Live API (Render): https://cpan-212-group-9.onrender.com
+
 * members and what each built
 * the tech stack
 * the test account
+
+Username: testaccount
+Email: testaccount@gmail.com
+Password: testaccount123
+
 * presentation video link
 * known problems (if any)
 * ai use section (if needed)
